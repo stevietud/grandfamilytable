@@ -119,6 +119,28 @@
       .jump-row a:hover, .jump-row a:focus-visible { border-color: var(--gold-deep); color: #241a06; }
       .no-match { padding: 56px 0; text-align: center; font-size: 20px; font-style: italic; color: var(--ink-soft); }
 
+      /* ---------- top toolbar ---------- */
+      .topbar-bar { background: #14100a; border-bottom: 2px solid var(--gold); }
+      .topbar { max-width: 768px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 8px; }
+      .tb-btn {
+        display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; border-radius: 999px; background: none;
+        padding: 7px 12px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--gold-bright); cursor: pointer;
+      }
+      .tb-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+      .tb-btn:hover, .tb-btn:focus-visible { border-color: var(--gold-deep); }
+      .tb-btn.on { background: var(--gold); border-color: var(--gold); color: #171106; }
+      .tb-count {
+        display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px;
+        border-radius: 999px; background: var(--gold); color: #171106; font-family: var(--font-body); font-size: 13px; font-weight: 700; line-height: 1;
+      }
+      .tb-btn.on .tb-count { background: #14100a; color: var(--gold-bright); }
+
+      /* ---------- add a dish panel ---------- */
+      .add-dish { max-width: 768px; margin: 32px auto 0; }
+      .add-dish[hidden] { display: none; }
+      textarea.tool-input { resize: vertical; line-height: 1.4; }
+      .shop-wrap { scroll-margin-top: 16px; }
+
       /* ---------- collections ---------- */
       .collections { display: grid; align-items: start; gap: 24px; margin-top: 32px; }
       @media (min-width: 1024px) { .collections { grid-template-columns: 1fr 1fr; } }
@@ -323,6 +345,31 @@
     </style>
   </head>
   <body>
+    <div class="topbar-bar">
+      <nav class="topbar" aria-label="Table tools">
+        <button type="button" class="tb-btn" id="tb-fav" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          FAVOURITES <span class="tb-count" id="tb-fav-count">0</span>
+        </button>
+        <button type="button" class="tb-btn" id="tb-add" aria-expanded="false" aria-controls="add-dish-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          ADD A DISH
+        </button>
+        <button type="button" class="tb-btn" id="tb-wish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg>
+          WISHLIST <span class="tb-count" id="tb-wish-count">0</span>
+        </button>
+        <button type="button" class="tb-btn" id="tb-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 19h20"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+          MY MENU <span class="tb-count" id="tb-menu-count">0</span>
+        </button>
+        <button type="button" class="tb-btn" id="tb-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 8L12 3.5L15.5 8"/><path d="M9.5 12v3.5M14.5 12v3.5"/></svg>
+          SHOPPING <span class="tb-count" id="tb-shop-count">0</span>
+        </button>
+      </nav>
+    </div>
+
     <div class="masthead-wrap masthead">
       <div class="masthead-outer">
         <div class="masthead-inner">
@@ -355,6 +402,67 @@
         <nav class="jump-row" aria-label="Collections" id="jump-row"></nav>
       </div>
 
+      <section class="panel parchment add-dish" id="add-dish-panel" aria-label="Add a dish" hidden>
+        <div class="panel-inner">
+          <div class="panel-title"><h2>ADD A DISH</h2></div>
+          <p class="panel-tagline">Add one of your own to the Table — it joins its collection straight away, ready to star, bookmark, menu and shop.</p>
+          <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+          <form id="add-dish-form">
+            <div class="field-grid">
+              <div class="full">
+                <label for="ad-name">DISH NAME</label>
+                <input type="text" class="tool-input" id="ad-name" placeholder="e.g. Nan's Shepherd's Pie" required />
+              </div>
+              <div>
+                <label for="ad-collection">COLLECTION</label>
+                <select class="tool-input" id="ad-collection">
+                  <option value="The British Collection">British</option>
+                  <option value="The Italian Collection">Italian</option>
+                  <option value="The Romanian Collection">Romanian</option>
+                  <option value="The American Collection">American</option>
+                  <option value="The Asian Collection">Asian</option>
+                  <option value="The Indian Collection">Indian</option>
+                  <option value="The Mexican Collection">Mexican</option>
+                  <option value="The Christmas Collection">Christmas</option>
+                </select>
+              </div>
+              <div>
+                <label for="ad-servings">SERVES</label>
+                <input type="text" class="tool-input" id="ad-servings" placeholder="e.g. 4" />
+              </div>
+              <div class="full">
+                <label for="ad-desc">SHORT DESCRIPTION</label>
+                <input type="text" class="tool-input" id="ad-desc" placeholder="One line about the dish" />
+              </div>
+              <div>
+                <label for="ad-prep">PREP TIME</label>
+                <input type="text" class="tool-input" id="ad-prep" placeholder="e.g. 15 mins" />
+              </div>
+              <div>
+                <label for="ad-cook">COOK TIME</label>
+                <input type="text" class="tool-input" id="ad-cook" placeholder="e.g. 30 mins" />
+              </div>
+              <div class="full">
+                <label for="ad-ingredients">INGREDIENTS — ONE PER LINE</label>
+                <textarea class="tool-input" id="ad-ingredients" rows="6" placeholder="500 g minced beef&#10;1 onion, finely chopped"></textarea>
+              </div>
+              <div class="full">
+                <label for="ad-method">METHOD — ONE STEP PER LINE</label>
+                <textarea class="tool-input" id="ad-method" rows="6" placeholder="Heat the oven to 200°C.&#10;Brown the mince in a hot pan."></textarea>
+              </div>
+              <div class="full">
+                <label for="ad-notes">NOTES / SOURCE</label>
+                <textarea class="tool-input" id="ad-notes" rows="2" placeholder="Where the recipe came from, or a family tip"></textarea>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-dark">ADD DISH</button>
+              <button type="button" class="btn-outline" id="ad-cancel">CANCEL</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
       <p class="no-match" id="no-match" hidden>Nothing on the menu matches that — try a different search.</p>
       <div class="collections" id="collections"></div>
 
@@ -369,7 +477,7 @@
       </div>
 
       <div class="tools-grid" id="wishlist-builder">
-        <section class="panel parchment" aria-label="Wishlist">
+        <section class="panel parchment" id="wishlist-panel" aria-label="Wishlist">
           <div class="panel-inner">
             <div class="panel-title"><h2>THE WISHLIST</h2></div>
             <p class="panel-tagline">Dishes you want to try, cook next, or find a recipe for.</p>
@@ -392,7 +500,7 @@
           </div>
         </section>
 
-        <section class="panel parchment" aria-label="Menu Builder">
+        <section class="panel parchment" id="menu-builder-panel" aria-label="Menu Builder">
           <div class="panel-inner">
             <div class="panel-title"><h2>MENU BUILDER</h2></div>
             <p class="panel-tagline">Build tonight's menu — pick dishes, build the shopping list to go with it, then export the menu and the checklist as PDFs to print or share.</p>
@@ -609,6 +717,8 @@
       var wishlistSet = {};
       var menuSet = {};
       var shoppingSet = {};
+      var favSet = {};
+      var favOnly = false;
       var customWishes = [];
       var customShopItems = [];
       var removedShopLines = {};
@@ -628,6 +738,9 @@
       var ICON_BASKET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 8L12 3.5L15.5 8"/><path d="M9.5 12v3.5M14.5 12v3.5"/></svg>';
       function bookmarkSVG(filled) {
         return '<svg viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg>';
+      }
+      function starSVG(filled) {
+        return '<svg viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
       }
       function shortCollection(name) {
         return name.replace("The ", "").replace(" Collection", "");
@@ -677,12 +790,13 @@
         COLLECTIONS.forEach(function (c) {
           var dishes = RECIPES.filter(function (r) {
             if (r.collection !== c.name) return false;
+            if (favOnly && !favSet[r.id]) return false;
             if (!filtering) return true;
             return r.name.toLowerCase().indexOf(q) !== -1 ||
               r.description.toLowerCase().indexOf(q) !== -1 ||
               r.ingredients.toLowerCase().indexOf(q) !== -1;
           });
-          if (filtering && dishes.length === 0) return;
+          if ((filtering || favOnly) && dishes.length === 0) return;
           anyVisible = true;
           var section = document.createElement("section");
           section.className = "panel parchment";
@@ -698,6 +812,7 @@
           } else {
             html += '<div class="dish-list">' + dishes.map(function (r) {
               var hasRecipe = r.ingredients || r.method;
+              var faved = !!favSet[r.id];
               var wished = !!wishlistSet[r.id];
               var inMenu = !!menuSet[r.id];
               var inShop = !!shoppingSet[r.id];
@@ -712,6 +827,7 @@
                 (!hasRecipe ? '<span class="dish-todo">Recipe still to be added</span>' : "") +
                 "</span>" + ICON_CHEV + "</button>" +
                 '<span class="dish-actions">' +
+                '<button type="button" class="mini-btn' + (faved ? " on" : "") + '" data-fav="' + r.id + '" aria-pressed="' + faved + '" aria-label="' + (faved ? "Remove " : "Make ") + esc(r.name) + (faved ? " from your favourites" : " a favourite") + '">' + starSVG(faved) + "</button>" +
                 '<button type="button" class="mini-btn' + (wished ? " on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? "Remove " : "Add ") + esc(r.name) + (wished ? " from the wishlist" : " to the wishlist") + '">' + bookmarkSVG(wished) + "</button>" +
                 '<button type="button" class="mini-btn' + (inMenu ? " menu-on" : "") + '" data-menu="' + r.id + '" aria-pressed="' + inMenu + '" aria-label="' + (inMenu ? "Remove " : "Add ") + esc(r.name) + (inMenu ? " from your menu" : " to your menu") + '">' + (inMenu ? ICON_CHECK : ICON_PLUS) + "</button>" +
                 '<button type="button" class="mini-btn' + (inShop ? " on" : "") + '" data-basket="' + r.id + '" aria-pressed="' + inShop + '" aria-label="' + (inShop ? "Remove " : "Add ") + esc(r.name) + (inShop ? " from your shopping list" : " to your shopping list") + '">' + ICON_BASKET + "</button>" +
@@ -722,11 +838,19 @@
           section.innerHTML = html;
           collectionsEl.appendChild(section);
         });
+        if (!anyVisible) {
+          noMatchEl.textContent = favOnly && !filtering
+            ? "No favourites yet — tap the star on any dish to make it a favourite."
+            : "Nothing on the menu matches that — try a different search.";
+        }
         noMatchEl.hidden = anyVisible;
+        updateTopbar();
       }
 
       searchEl.addEventListener("input", renderMenu);
       collectionsEl.addEventListener("click", function (e) {
+        var f = e.target.closest("[data-fav]");
+        if (f) { toggleFav(Number(f.getAttribute("data-fav"))); return; }
         var w = e.target.closest("[data-wish]");
         if (w) { toggleWishlist(Number(w.getAttribute("data-wish"))); return; }
         var m = e.target.closest("[data-menu]");
@@ -905,6 +1029,10 @@
         s.setAttribute("aria-pressed", inShop);
         s.setAttribute("aria-label", (inShop ? "Remove " : "Add ") + current.name + (inShop ? " from shopping list" : " ingredients to shopping list"));
       }
+      function toggleFav(id) {
+        if (favSet[id]) delete favSet[id]; else favSet[id] = true;
+        renderMenu();
+      }
       function toggleWishlist(id) {
         if (wishlistSet[id]) delete wishlistSet[id]; else wishlistSet[id] = true;
         renderMenu(); renderTools(); syncDetailActions();
@@ -1066,7 +1194,7 @@
         var groups = shoppingGroups();
         var sources = shoppingSources();
         var extras = extraShoppingRecipes();
-        mh += '<div class="shop-wrap"><p class="shop-head">' + ICON_BASKET + " SHOPPING LIST BUILDER" + (shop.length ? " — " + shop.length + " ITEMS" : "") + "</p>" +
+        mh += '<div class="shop-wrap" id="shopping-builder"><p class="shop-head">' + ICON_BASKET + " SHOPPING LIST BUILDER" + (shop.length ? " — " + shop.length + " ITEMS" : "") + "</p>" +
           '<p class="shop-intro">Everything in your menu lands here automatically. Tap the basket on any dish to add it on its own, jot down extras below, tick things off as you shop — then export the lot as a checklist PDF.</p>';
         if (sources.length) {
           mh += '<p class="sub-head">ON THIS LIST</p><div class="chip-row">' +
@@ -1109,6 +1237,7 @@
         mh += "</div>";
         menuBody.innerHTML = mh;
         if (pickerOpen) renderPickerList();
+        updateTopbar();
       }
 
       /* ---------- PDF menu export (same design as the family site) ---------- */
@@ -1460,6 +1589,76 @@
       });
       document.getElementById("detail-shop").addEventListener("click", function () {
         if (current) toggleShopping(current.id);
+      });
+
+      /* ---------- top toolbar: counts, favourites filter, jumps, add a dish ---------- */
+      var tbFav = document.getElementById("tb-fav");
+      var tbFavCount = document.getElementById("tb-fav-count");
+      var tbWishCount = document.getElementById("tb-wish-count");
+      var tbMenuCount = document.getElementById("tb-menu-count");
+      var tbShopCount = document.getElementById("tb-shop-count");
+      function updateTopbar() {
+        tbFavCount.textContent = Object.keys(favSet).length;
+        tbWishCount.textContent = RECIPES.filter(function (r) { return !!wishlistSet[r.id]; }).length + customWishes.length;
+        tbMenuCount.textContent = selectedRecipes().length;
+        tbShopCount.textContent = shoppingLines().length;
+        tbFav.setAttribute("aria-pressed", favOnly);
+        tbFav.classList.toggle("on", favOnly);
+      }
+      tbFav.addEventListener("click", function () {
+        favOnly = !favOnly;
+        renderMenu();
+        if (favOnly) collectionsEl.scrollIntoView();
+      });
+      document.getElementById("tb-wish").addEventListener("click", function () {
+        document.getElementById("wishlist-panel").scrollIntoView();
+      });
+      document.getElementById("tb-menu").addEventListener("click", function () {
+        document.getElementById("menu-builder-panel").scrollIntoView();
+      });
+      document.getElementById("tb-shop").addEventListener("click", function () {
+        var el = document.getElementById("shopping-builder");
+        if (el) el.scrollIntoView();
+      });
+
+      var addPanel = document.getElementById("add-dish-panel");
+      var addForm = document.getElementById("add-dish-form");
+      var tbAdd = document.getElementById("tb-add");
+      function setAddPanel(open) {
+        addPanel.hidden = !open;
+        tbAdd.setAttribute("aria-expanded", open);
+        tbAdd.classList.toggle("on", open);
+        if (open) {
+          addPanel.scrollIntoView();
+          document.getElementById("ad-name").focus({ preventScroll: true });
+        }
+      }
+      tbAdd.addEventListener("click", function () { setAddPanel(addPanel.hidden); });
+      document.getElementById("ad-cancel").addEventListener("click", function () { setAddPanel(false); });
+      addForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("ad-name").value.trim();
+        if (!name) { document.getElementById("ad-name").focus(); return; }
+        var r = {
+          name: name,
+          collection: document.getElementById("ad-collection").value,
+          description: document.getElementById("ad-desc").value.trim(),
+          photo: "",
+          servings: document.getElementById("ad-servings").value.trim(),
+          prep: document.getElementById("ad-prep").value.trim(),
+          cook: document.getElementById("ad-cook").value.trim(),
+          ingredients: document.getElementById("ad-ingredients").value.trim(),
+          method: document.getElementById("ad-method").value.trim(),
+          notes: document.getElementById("ad-notes").value.trim()
+        };
+        r.id = RECIPES.length;
+        RECIPES.push(r);
+        addForm.reset();
+        favOnly = false;
+        setAddPanel(false);
+        renderMenu();
+        renderTools();
+        openRecipe(r.id);
       });
 
       renderMenu();
