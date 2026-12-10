@@ -283,11 +283,27 @@
       .shop-wrap { margin-top: 24px; border-top: 1px solid #d8c491; padding-top: 16px; }
       .shop-head { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: #241a06; }
       .shop-head svg { width: 16px; height: 16px; }
-      .bundle { max-width: 768px; margin: 40px auto 0; padding: 4px; box-shadow: 0 18px 50px rgba(0,0,0,0.55); }
-      .bundle-inner { border: 1px solid #7a5c14; padding: 24px 20px; text-align: center; }
-      .bundle .body-text { margin: 12px 0 0; font-size: 18px; font-style: italic; line-height: 1.4; color: var(--ink-soft); }
-      .bundle .btn-gold { margin-top: 16px; background: #14100a; border-color: #14100a; color: var(--gold-bright); box-shadow: none; }
-      .detail-actions { display: flex; gap: 8px; }
+      .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .detail-top { flex-wrap: wrap; }
+      .back-btn.on { border-color: var(--gold); background: var(--gold); color: #171106; }
+      .back-btn svg.basket-ic { width: 14px; height: 14px; }
+      .shop-intro { margin: 6px 0 0; font-size: 15px; font-style: italic; line-height: 1.35; color: var(--ink-soft); }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+      .chip.dark { background: #14100a; color: var(--gold-bright); }
+      .chip.dark .chip-src { color: #b39b62; }
+      .chip.line { border: 1px solid #7a5c14; color: var(--ink-soft); }
+      .chip .x-btn { padding: 0 2px; font-size: 15px; }
+      .shop-group { margin-top: 16px; }
+      .shop-group .sub-head { margin-top: 0; }
+      .shop-line { display: flex; align-items: flex-start; gap: 4px; }
+      .shop-line label { flex: 1; min-width: 0; }
+      .shop-line .x-btn { margin-top: 5px; }
+      .btn-outline.light { border-color: #57431a; color: #e8d9ae; }
+      .detail-shop-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; border-radius: 999px; border: 1px solid #14100a; background: #14100a; padding: 10px 20px; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold-bright); cursor: pointer; }
+      .detail-shop-btn svg { width: 16px; height: 16px; }
+      .detail-shop-btn.on { border-color: var(--gold); background: var(--gold); color: #171106; }
+      .shop-note { margin: 8px 0 0; font-size: 15px; font-style: italic; line-height: 1.35; color: var(--ink-soft); }
     </style>
   </head>
   <body>
@@ -359,7 +375,7 @@
         <section class="panel parchment" aria-label="Menu Builder">
           <div class="panel-inner">
             <div class="panel-title"><h2>MENU BUILDER</h2></div>
-            <p class="panel-tagline">Build tonight's menu — pick dishes, see the shopping list, then export a beautiful menu as a PDF to print or share.</p>
+            <p class="panel-tagline">Build tonight's menu — pick dishes, build the shopping list to go with it, then export the menu and the checklist as PDFs to print or share.</p>
             <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
             <div class="field-grid">
               <div class="full">
@@ -380,15 +396,6 @@
         </section>
       </div>
 
-      <div class="bundle parchment">
-        <div class="bundle-inner">
-          <div class="closing-bar"><p>TAKE THE TABLE WITH YOU</p></div>
-          <p class="body-text">This page is the whole bundle in one file — every collection, every recipe and all 24 dish photos are inside it. Download it, save it as index.html, and it opens anywhere, no account needed.</p>
-          <button type="button" class="btn-gold" id="bundle-download">DOWNLOAD THE BUNDLE (INDEX.HTML)</button>
-          <p class="tool-note" id="bundle-note">Your wishlist and menu live on this page for this visit — the PDF, email and copy buttons are how you keep them.</p>
-        </div>
-      </div>
-
       <p class="footer-line">ENJOY YOUR ALL-INCLUSIVE DINING EXPERIENCE</p>
     </main>
 
@@ -402,6 +409,7 @@
           <div class="detail-actions">
             <button type="button" class="back-btn" id="detail-wish" aria-pressed="false">BOOKMARK</button>
             <button type="button" class="back-btn" id="detail-menu" aria-pressed="false">+ MENU</button>
+            <button type="button" class="back-btn" id="detail-shop" aria-pressed="false">+ SHOPPING LIST</button>
           </div>
         </div>
         <div class="detail-frame">
@@ -512,7 +520,10 @@
       /* ---------- wishlist & menu builder state (kept on this page for this visit) ---------- */
       var wishlistSet = {};
       var menuSet = {};
+      var shoppingSet = {};
       var customWishes = [];
+      var customShopItems = [];
+      var removedShopLines = {};
       var checkedShopping = {};
       var pickerOpen = false;
       var pickerQuery = "";
@@ -601,6 +612,7 @@
               var hasRecipe = r.ingredients || r.method;
               var wished = !!wishlistSet[r.id];
               var inMenu = !!menuSet[r.id];
+              var inShop = !!shoppingSet[r.id];
               return '<div class="dish-row">' +
                 '<button type="button" class="dish-open" data-open="' + r.id + '" aria-label="View the recipe for ' + esc(r.name) + '">' +
                 (r.photo
@@ -614,6 +626,7 @@
                 '<span class="dish-actions">' +
                 '<button type="button" class="mini-btn' + (wished ? " on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? "Remove " : "Add ") + esc(r.name) + (wished ? " from the wishlist" : " to the wishlist") + '">' + bookmarkSVG(wished) + "</button>" +
                 '<button type="button" class="mini-btn' + (inMenu ? " menu-on" : "") + '" data-menu="' + r.id + '" aria-pressed="' + inMenu + '" aria-label="' + (inMenu ? "Remove " : "Add ") + esc(r.name) + (inMenu ? " from your menu" : " to your menu") + '">' + (inMenu ? ICON_CHECK : ICON_PLUS) + "</button>" +
+                '<button type="button" class="mini-btn' + (inShop ? " on" : "") + '" data-basket="' + r.id + '" aria-pressed="' + inShop + '" aria-label="' + (inShop ? "Remove " : "Add ") + esc(r.name) + (inShop ? " from your shopping list" : " to your shopping list") + '">' + ICON_BASKET + "</button>" +
                 "</span></div>";
             }).join("") + "</div>";
           }
@@ -630,6 +643,8 @@
         if (w) { toggleWishlist(Number(w.getAttribute("data-wish"))); return; }
         var m = e.target.closest("[data-menu]");
         if (m) { toggleMenu(Number(m.getAttribute("data-menu"))); return; }
+        var b = e.target.closest("[data-basket]");
+        if (b) { toggleShopping(Number(b.getAttribute("data-basket"))); return; }
         var btn = e.target.closest("[data-open]");
         if (btn) openRecipe(Number(btn.getAttribute("data-open")));
       });
@@ -705,7 +720,9 @@
               '<ul class="ingredients">' + ingredients.map(function (line, i) {
                 var done = !!checkedSet[i];
                 return '<li><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-check="' + i + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(line) + '" /><span>' + esc(scaleLine(line, scale)) + "</span></label></li>";
-              }).join("") + "</ul></section>";
+              }).join("") + "</ul>" +
+              '<button type="button" class="detail-shop-btn' + (shoppingSet[r.id] ? " on" : "") + '" data-detail-shop aria-pressed="' + (!!shoppingSet[r.id]) + '" aria-label="' + (shoppingSet[r.id] ? "Remove " + esc(r.name) + " from the shopping list" : "Build a shopping list from " + esc(r.name)) + '">' + ICON_BASKET + (shoppingSet[r.id] ? "ON THE SHOPPING LIST ✓" : "BUILD SHOPPING LIST FROM THIS DISH") + "</button>" +
+              '<p class="shop-note">Adds these ingredients to the Shopping List Builder in the Menu Builder, ready to tick off and export as a checklist PDF.</p></section>';
           }
           if (steps.length) {
             html += '<section class="recipe-section" aria-label="Method"><div class="section-head"><h3>METHOD</h3>' +
@@ -763,6 +780,8 @@
       detailContent.addEventListener("click", function (e) {
         var sb = e.target.closest("[data-scale]");
         if (sb) { scale = Number(sb.getAttribute("data-scale")); renderDetail(); return; }
+        var ds = e.target.closest("[data-detail-shop]");
+        if (ds && current) { toggleShopping(current.id); renderDetail(); return; }
         if (e.target.closest("#cook-toggle")) setCookMode(!cookMode);
       });
       detailContent.addEventListener("change", function (e) {
@@ -783,14 +802,20 @@
         if (!current) return;
         var w = document.getElementById("detail-wish");
         var m = document.getElementById("detail-menu");
+        var s = document.getElementById("detail-shop");
         var wished = !!wishlistSet[current.id];
         var inMenu = !!menuSet[current.id];
+        var inShop = !!shoppingSet[current.id];
         w.textContent = wished ? "BOOKMARKED" : "BOOKMARK";
         w.setAttribute("aria-pressed", wished);
         w.setAttribute("aria-label", (wished ? "Remove " : "Add ") + current.name + (wished ? " from the wishlist" : " to the wishlist"));
         m.textContent = inMenu ? "IN MENU ✓" : "+ MENU";
         m.setAttribute("aria-pressed", inMenu);
         m.setAttribute("aria-label", (inMenu ? "Remove " : "Add ") + current.name + (inMenu ? " from your menu" : " to your menu"));
+        s.innerHTML = ICON_BASKET.replace("<svg ", '<svg class="basket-ic" ') + (inShop ? "ON LIST ✓" : "+ SHOPPING LIST");
+        s.classList.toggle("on", inShop);
+        s.setAttribute("aria-pressed", inShop);
+        s.setAttribute("aria-label", (inShop ? "Remove " : "Add ") + current.name + (inShop ? " from shopping list" : " ingredients to shopping list"));
       }
       function toggleWishlist(id) {
         if (wishlistSet[id]) delete wishlistSet[id]; else wishlistSet[id] = true;
@@ -798,7 +823,10 @@
       }
       function toggleMenu(id) {
         if (menuSet[id]) delete menuSet[id]; else menuSet[id] = true;
-        checkedShopping = {};
+        renderMenu(); renderTools(); syncDetailActions();
+      }
+      function toggleShopping(id) {
+        if (shoppingSet[id]) delete shoppingSet[id]; else shoppingSet[id] = true;
         renderMenu(); renderTools(); syncDetailActions();
       }
       function selectedRecipes() {
@@ -812,12 +840,28 @@
         });
         return out;
       }
+      /* Shopping list builder sources: everything in the menu, plus any dish
+         added on its own with the basket button on its card or recipe page. */
+      function extraShoppingRecipes() {
+        return RECIPES.filter(function (r) { return !!shoppingSet[r.id] && !menuSet[r.id]; });
+      }
+      function shoppingSources() {
+        return selectedRecipes().concat(extraShoppingRecipes());
+      }
+      function shoppingGroups() {
+        return shoppingSources().map(function (r) {
+          return {
+            recipe: r,
+            items: lines(r.ingredients).filter(function (l) { return !removedShopLines[r.id + ":" + l]; })
+          };
+        }).filter(function (g) { return g.items.length > 0; });
+      }
       function shoppingLines() {
         var out = [];
-        selectedRecipes().forEach(function (r) {
-          lines(r.ingredients).forEach(function (l) { out.push(l); });
+        shoppingGroups().forEach(function (g) {
+          g.items.forEach(function (l) { out.push(l); });
         });
-        return out;
+        return out.concat(customShopItems);
       }
       function fallbackCopy(text) {
         var ta = document.createElement("textarea");
@@ -931,12 +975,50 @@
         if (pickerOpen) {
           mh += '<div class="picker"><input type="text" class="tool-input" id="picker-search" placeholder="Search dishes to add…" aria-label="Search dishes to add to menu" value="' + esc(pickerQuery) + '" /><div class="picker-list" id="picker-list"></div></div>';
         }
-        if (shop.length) {
-          mh += '<div class="shop-wrap"><p class="shop-head">' + ICON_BASKET + " SHOPPING LIST — " + shop.length + ' ITEMS</p><ul class="shop-list">' + shop.map(function (line, i) {
-            var done = !!checkedShopping[i];
-            return '<li><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-shop="' + i + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(line) + '" /><span>' + esc(line) + "</span></label></li>";
-          }).join("") + "</ul></div>";
+        var groups = shoppingGroups();
+        var sources = shoppingSources();
+        var extras = extraShoppingRecipes();
+        mh += '<div class="shop-wrap"><p class="shop-head">' + ICON_BASKET + " SHOPPING LIST BUILDER" + (shop.length ? " — " + shop.length + " ITEMS" : "") + "</p>" +
+          '<p class="shop-intro">Everything in your menu lands here automatically. Tap the basket on any dish to add it on its own, jot down extras below, tick things off as you shop — then export the lot as a checklist PDF.</p>';
+        if (sources.length) {
+          mh += '<p class="sub-head">ON THIS LIST</p><div class="chip-row">' +
+            selected.map(function (r) {
+              return '<span class="chip dark">' + esc(r.name) + ' <span class="chip-src">· menu</span></span>';
+            }).join("") +
+            extras.map(function (r) {
+              return '<span class="chip line">' + esc(r.name) + '<button type="button" class="x-btn" data-basket="' + r.id + '" aria-label="Remove ' + esc(r.name) + ' from shopping list">×</button></span>';
+            }).join("") + "</div>";
         }
+        mh += '<div class="add-row"><input type="text" class="tool-input" id="shop-extra" placeholder="Add an extra — e.g. Kitchen roll" aria-label="Add an extra item to the shopping list" /><button type="button" class="btn-dark" data-act="shop-add">ADD</button></div>';
+        if (!shop.length) {
+          mh += '<div class="tool-empty">' + ICON_BASKET + "<p>Your shopping list is empty — add dishes to the menu, tap the basket on a dish, or jot an extra above.</p></div>";
+        } else {
+          groups.forEach(function (g) {
+            mh += '<div class="shop-group"><p class="sub-head">' + esc(g.recipe.name.toUpperCase()) + '</p><ul class="shop-list">' + g.items.map(function (line) {
+              var key = g.recipe.id + ":" + line;
+              var done = !!checkedShopping[key];
+              return '<li class="shop-line"><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-shopcheck="' + esc(key) + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(line) + '" /><span>' + esc(line) + '</span></label>' +
+                '<button type="button" class="x-btn" data-shopremove="' + esc(key) + '" aria-label="Remove ' + esc(line) + ' from shopping list">×</button></li>';
+            }).join("") + "</ul></div>";
+          });
+          if (customShopItems.length) {
+            mh += '<div class="shop-group"><p class="sub-head">EXTRAS</p><ul class="shop-list">' + customShopItems.map(function (item, i) {
+              var key = "custom:" + i + ":" + item;
+              var done = !!checkedShopping[key];
+              return '<li class="shop-line"><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-shopcheck="' + esc(key) + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(item) + '" /><span>' + esc(item) + '</span></label>' +
+                '<button type="button" class="x-btn" data-extra-remove="' + i + '" aria-label="Remove ' + esc(item) + ' from shopping list">×</button></li>';
+            }).join("") + "</ul></div>";
+          }
+          mh += '<div class="pdf-box"><p class="pdf-head">YOUR SHOPPING CHECKLIST</p>' +
+            '<p class="pdf-text">The whole list on one smart black-and-gold page, with a tick box beside every item — made for the supermarket run.</p>' +
+            '<button type="button" class="btn-gold" data-act="shop-pdf">EXPORT SHOPPING LIST AS PDF</button>' +
+            '<p class="tool-note" id="shop-pdf-note"></p>';
+          if (extras.length || customShopItems.length || Object.keys(removedShopLines).length) {
+            mh += '<div class="btn-row"><button type="button" class="btn-outline light" data-act="shop-clear">CLEAR EXTRAS &amp; ADDED DISHES</button></div>';
+          }
+          mh += "</div>";
+        }
+        mh += "</div>";
         menuBody.innerHTML = mh;
         if (pickerOpen) renderPickerList();
       }
@@ -1080,6 +1162,102 @@
         if (note) note.textContent = "Check your downloads — your menu PDF is ready to print.";
       }
 
+      /* ---------- PDF shopping list (standalone checklist) ---------- */
+      function generateShoppingListPdf() {
+        var note = document.getElementById("shop-pdf-note");
+        var JsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!JsPDF) {
+          if (note) note.textContent = "The PDF maker couldn't load — check your connection and try again.";
+          return;
+        }
+        var menuTitle = (document.getElementById("menu-title").value || "").trim();
+        var occasion = document.getElementById("menu-occasion").value.trim();
+        var groups = shoppingGroups().map(function (g) { return { heading: g.recipe.name, items: g.items }; });
+        var customItems = customShopItems.slice();
+        var doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        var pageW = 210, pageH = 297, margin = 18;
+        var contentW = pageW - margin * 2, centerX = pageW / 2, y = 0;
+        var GOLD = [201, 162, 39], GOLD_DEEP = [122, 92, 20], GOLD_BRIGHT = [238, 214, 136];
+        var INK = [43, 32, 16], INK_SOFT = [93, 74, 38], DARK = [20, 16, 10], PARCH = [248, 238, 214];
+        function drawPageFrame() {
+          doc.setFillColor(PARCH[0], PARCH[1], PARCH[2]);
+          doc.rect(0, 0, pageW, pageH, "F");
+          doc.setDrawColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+          doc.setLineWidth(0.7); doc.rect(10, 10, pageW - 20, pageH - 20);
+          doc.setLineWidth(0.3); doc.rect(12.5, 12.5, pageW - 25, pageH - 25);
+        }
+        function newPage() { doc.addPage(); drawPageFrame(); y = 24; }
+        function ensureSpace(needed) { if (y + needed > pageH - 22) newPage(); }
+        function goldRule(atY, width) {
+          width = width || 52;
+          doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
+          doc.setLineWidth(0.4);
+          doc.line(centerX - width / 2, atY, centerX + width / 2, atY);
+          doc.line(centerX - width / 2, atY + 1.6, centerX + width / 2, atY + 1.6);
+          doc.setFillColor(GOLD[0], GOLD[1], GOLD[2]);
+          doc.rect(centerX - 1.2, atY - 0.4, 2.4, 2.4, "F");
+        }
+        function drawItem(line) {
+          doc.setFont("times", "normal"); doc.setFontSize(11.5); doc.setTextColor(INK[0], INK[1], INK[2]);
+          var wrapped = doc.splitTextToSize(line, contentW - 12);
+          ensureSpace(Math.max(6, wrapped.length * 5 + 1.5));
+          doc.setDrawColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+          doc.setLineWidth(0.4);
+          doc.rect(margin, y - 3.8, 4.2, 4.2);
+          wrapped.forEach(function (wline, idx) {
+            doc.text(wline, margin + 7.5, y, { align: "left" });
+            if (idx < wrapped.length - 1) y += 5;
+          });
+          y += 6.8;
+        }
+        function drawGroupHeading(heading) {
+          ensureSpace(16);
+          y += 3;
+          doc.setFillColor(DARK[0], DARK[1], DARK[2]);
+          doc.rect(margin, y - 5.5, contentW, 9.5, "F");
+          doc.setFont("times", "bold"); doc.setFontSize(11.5);
+          doc.setTextColor(GOLD_BRIGHT[0], GOLD_BRIGHT[1], GOLD_BRIGHT[2]);
+          var label = heading.toUpperCase();
+          var shown = label.length > 62 ? label.slice(0, 59) + "…" : label;
+          doc.text(shown, centerX, y + 0.5, { align: "center" });
+          y += 9;
+        }
+        drawPageFrame(); y = 26;
+        doc.setFont("times", "normal"); doc.setFontSize(9); doc.setTextColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+        doc.text("T H E   G R A N D   F A M I L Y   T A B L E", centerX, y, { align: "center" });
+        y += 8;
+        doc.setFont("times", "bold"); doc.setFontSize(26); doc.setTextColor(INK[0], INK[1], INK[2]);
+        doc.text("Shopping List", centerX, y, { align: "center" });
+        y += 6.5;
+        var subtitle = [menuTitle, occasion].filter(Boolean).join(" — ");
+        if (subtitle) {
+          doc.setFont("times", "italic"); doc.setFontSize(11.5); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+          doc.text("For " + subtitle, centerX, y, { align: "center" });
+          y += 5.5;
+        }
+        goldRule(y, 44); y += 9;
+        doc.setFont("times", "italic"); doc.setFontSize(10.5); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+        doc.text("Tick each item off as it goes in the basket.", centerX, y, { align: "center" });
+        y += 8;
+        var total = 0;
+        groups.forEach(function (group) {
+          if (!group.items.length) return;
+          drawGroupHeading(group.heading);
+          group.items.forEach(function (item) { drawItem(item); total += 1; });
+          y += 2;
+        });
+        if (customItems.length) {
+          drawGroupHeading("Extras");
+          customItems.forEach(function (item) { drawItem(item); total += 1; });
+          y += 2;
+        }
+        ensureSpace(14); y += 3; goldRule(y, 44); y += 8;
+        doc.setFont("times", "italic"); doc.setFontSize(10.5); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+        doc.text(total + " item" + (total !== 1 ? "s" : "") + " to buy — happy shopping.", centerX, y, { align: "center" });
+        doc.save("shopping-list.pdf");
+        if (note) note.textContent = "Check your downloads — your shopping checklist is ready to print.";
+      }
+
       /* ---------- tool events ---------- */
       function addCustomWish() {
         var input = document.getElementById("wish-input");
@@ -1119,17 +1297,34 @@
           window.setTimeout(function () { btn.textContent = "COPY FOR EMAIL"; }, 2000);
         });
       });
+      function addCustomShopItem() {
+        var input = document.getElementById("shop-extra");
+        if (!input) return;
+        var v = input.value.trim();
+        if (!v) return;
+        customShopItems.push(v);
+        renderTools();
+      }
       menuBody.addEventListener("click", function (e) {
         var m = e.target.closest("[data-menu]");
         if (m) { toggleMenu(Number(m.getAttribute("data-menu"))); return; }
+        var b = e.target.closest("[data-basket]");
+        if (b) { toggleShopping(Number(b.getAttribute("data-basket"))); return; }
+        var sr = e.target.closest("[data-shopremove]");
+        if (sr) { removedShopLines[sr.getAttribute("data-shopremove")] = true; renderTools(); return; }
+        var xr = e.target.closest("[data-extra-remove]");
+        if (xr) { customShopItems.splice(Number(xr.getAttribute("data-extra-remove")), 1); renderTools(); return; }
         var o = e.target.closest("[data-open]");
         if (o && !e.target.closest("[data-menu]")) { openRecipe(Number(o.getAttribute("data-open"))); return; }
         var act = e.target.closest("[data-act]");
         if (!act) return;
         var kind = act.getAttribute("data-act");
         if (kind === "picker") { pickerOpen = !pickerOpen; renderTools(); }
-        else if (kind === "clear") { menuSet = {}; checkedShopping = {}; renderMenu(); renderTools(); syncDetailActions(); }
+        else if (kind === "clear") { menuSet = {}; renderMenu(); renderTools(); syncDetailActions(); }
         else if (kind === "pdf") { generateMenuPdf(); }
+        else if (kind === "shop-add") { addCustomShopItem(); }
+        else if (kind === "shop-pdf") { generateShoppingListPdf(); }
+        else if (kind === "shop-clear") { shoppingSet = {}; customShopItems = []; removedShopLines = {}; checkedShopping = {}; renderMenu(); renderTools(); syncDetailActions(); }
         else if (kind === "copy") {
           var grouped = groupedSelected();
           var shop = shoppingLines();
@@ -1157,12 +1352,15 @@
       menuBody.addEventListener("input", function (e) {
         if (e.target.id === "picker-search") { pickerQuery = e.target.value; renderPickerList(); }
       });
+      menuBody.addEventListener("keydown", function (e) {
+        if (e.target.id === "shop-extra" && e.key === "Enter") addCustomShopItem();
+      });
       menuBody.addEventListener("change", function (e) {
         if (e.target.id === "pdf-include") { includeShopping = e.target.checked; return; }
-        var cb = e.target.closest("[data-shop]");
+        var cb = e.target.closest("[data-shopcheck]");
         if (!cb) return;
-        var i = Number(cb.getAttribute("data-shop"));
-        if (cb.checked) checkedShopping[i] = true; else delete checkedShopping[i];
+        var key = cb.getAttribute("data-shopcheck");
+        if (cb.checked) checkedShopping[key] = true; else delete checkedShopping[key];
         var label = cb.closest("label");
         if (label) label.classList.toggle("done", cb.checked);
       });
@@ -1172,15 +1370,8 @@
       document.getElementById("detail-menu").addEventListener("click", function () {
         if (current) toggleMenu(current.id);
       });
-      document.getElementById("bundle-download").addEventListener("click", function () {
-        var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-        var blob = new Blob([html], { type: "text/html" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url; a.download = "index.html";
-        document.body.appendChild(a); a.click(); a.remove();
-        window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        document.getElementById("bundle-note").textContent = "Saved — check your downloads for index.html, ready to host anywhere.";
+      document.getElementById("detail-shop").addEventListener("click", function () {
+        if (current) toggleShopping(current.id);
       });
 
       renderMenu();
