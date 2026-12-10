@@ -84,6 +84,14 @@
       }
       @media (min-width: 640px) { .ribbon { font-size: 14px; } }
       .masthead .tagline { max-width: 448px; margin: 20px auto 0; font-size: 20px; font-style: italic; line-height: 1.3; color: #e8d9ae; }
+      .sister-link {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; min-height: 2.5rem; padding: 8px 20px;
+        border-radius: 999px; border: 1px solid #7a5c14; text-decoration: none;
+        font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #241a06;
+        background: linear-gradient(180deg, #f2dc9b 0%, #d9b64a 55%, #b98f22 100%);
+      }
+      .sister-link:hover, .sister-link:focus-visible { filter: brightness(1.07); }
+      .sister-link svg { width: 16px; height: 16px; flex-shrink: 0; }
 
       /* ---------- layout & toolbar ---------- */
       main { max-width: 1152px; margin: 0 auto; padding: 0 12px 32px; }
@@ -321,6 +329,10 @@
           </h1>
           <div class="ribbon">ALL-INCLUSIVE DINING EXPERIENCE</div>
           <p class="tagline">An exceptional selection of family favourites and flavours from around the world.</p>
+          <a class="sister-link" href="https://stevietud.github.io/grandfamilybargain/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+            VISIT THE GRAND FAMILY BARGAIN
+          </a>
         </div>
       </div>
     </div>
