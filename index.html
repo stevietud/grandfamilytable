@@ -342,6 +342,57 @@
       .detail-shop-btn svg { width: 16px; height: 16px; }
       .detail-shop-btn.on { border-color: var(--gold); background: var(--gold); color: #171106; }
       .shop-note { margin: 8px 0 0; font-size: 15px; font-style: italic; line-height: 1.35; color: var(--ink-soft); }
+
+      /* ---------- meal planner ---------- */
+      .mp-wrap { margin-top: 40px; scroll-margin-top: 16px; }
+      .mp-sticky { position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; margin-top: 18px; border: 1px solid var(--gold-deep); border-bottom: 2px solid var(--gold); border-radius: 12px; background: #14100a; padding: 10px 16px; box-shadow: 0 10px 24px rgba(80, 58, 14, 0.3); font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold-bright); text-align: center; }
+      .mp-sticky .mp-total { font-size: 16px; }
+      .mp-sticky .under { color: #9fd48a; }
+      .mp-sticky .over { color: #f0a58e; }
+      .mp-setup { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+      @media (min-width: 760px) { .mp-setup { grid-template-columns: repeat(4, 1fr); } }
+      .mp-setup label { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-soft); }
+      .mp-setup .tool-input { width: 100%; margin-top: 4px; }
+      .mp-plan-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
+      .mp-note { margin: 10px 0 0; text-align: center; font-size: 14px; line-height: 1.45; color: #8a6d2f; }
+      .mp-week { display: grid; gap: 14px; margin-top: 20px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .mp-week { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .mp-week { grid-template-columns: repeat(3, 1fr); } }
+      .mp-day { border: 1px solid #a5853f; border-radius: 6px; background: rgba(255, 250, 240, 0.65); padding: 14px; display: flex; flex-direction: column; gap: 7px; }
+      .mp-day.covered { border-style: dashed; background: rgba(255, 250, 240, 0.35); }
+      .mp-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .mp-day-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #241a06; }
+      .mp-day-cost { font-size: 16px; font-weight: 700; color: #7a5c14; white-space: nowrap; }
+      .mp-dish { border: none; background: none; padding: 0; text-align: left; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.25; color: #241a06; cursor: pointer; }
+      .mp-dish:hover, .mp-dish:focus-visible { color: #7a5c14; }
+      .mp-coll { font-size: 15px; font-style: italic; color: var(--ink-soft); }
+      .mp-meta { margin: 0; font-size: 15px; color: var(--ink-soft); }
+      .mp-side-tag { display: inline-block; border: 1px solid #7a5c14; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5c14; vertical-align: middle; }
+      .mp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; }
+      .mp-mini { border-radius: 999px; border: 1px solid #7a5c14; background: none; padding: 5px 12px; font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+      .mp-mini:hover, .mp-mini:focus-visible { border-color: #14100a; color: #241a06; }
+      .mp-mini.on { border-color: #14100a; background: #14100a; color: var(--gold-bright); }
+      .mp-mini:disabled { opacity: 0.45; cursor: not-allowed; }
+      .mp-move { max-width: 100%; border-radius: 999px; border: 1px solid #7a5c14; background: #fffaf0; padding: 5px 8px; font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+      .mp-empty-day { margin: 0; font-size: 17px; font-style: italic; color: var(--ink-soft); }
+      .mp-leftover-note { margin: 0; font-size: 15px; font-style: italic; line-height: 1.4; color: var(--ink-soft); }
+      .mp-shop { margin-top: 28px; border-top: 1px solid #d8c491; padding-top: 18px; }
+      .mp-line { display: flex; align-items: flex-start; gap: 4px; }
+      .mp-line label { display: flex; flex: 1; min-width: 0; cursor: pointer; align-items: flex-start; gap: 10px; padding: 4px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+      .mp-line label.done { color: #8a7a52; text-decoration: line-through; }
+      .mp-line input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #7a5c14; }
+      .mp-price { margin-left: auto; padding: 4px 0 4px 10px; font-weight: 700; color: #7a5c14; white-space: nowrap; }
+      .mp-line .x-btn { margin-top: 5px; }
+      .mp-total-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-top: 18px; border-top: 1px solid #d8c491; padding-top: 12px; font-size: 19px; font-weight: 700; color: #241a06; }
+      .mp-budget-msg { font-size: 16px; font-weight: 700; }
+      .mp-budget-msg.under { color: #2e6b34; }
+      .mp-budget-msg.over { color: #9c3a1e; }
+      .mp-picker-list { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+      .mp-picker-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 8px; border: none; border-bottom: 1px solid #d8c491; background: none; font-family: var(--font-body); text-align: left; cursor: pointer; color: var(--ink); }
+      .mp-picker-item:hover, .mp-picker-item:focus-visible { background: rgba(255, 250, 240, 0.7); }
+      .mp-picker-item .p-name { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; }
+      .mp-picker-item .p-coll { display: block; font-size: 14px; font-style: italic; font-weight: 400; color: var(--ink-soft); }
+      .mp-picker-item .p-cost { font-weight: 700; color: #7a5c14; white-space: nowrap; }
     </style>
   </head>
   <body>
@@ -394,6 +445,10 @@
             <button type="button" class="tb-btn" id="tb-shop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 8L12 3.5L15.5 8"/><path d="M9.5 12v3.5M14.5 12v3.5"/></svg>
               SHOPPING <span class="tb-count" id="tb-shop-count">0</span>
+            </button>
+            <button type="button" class="tb-btn" id="tb-plan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+              MEAL PLANNER
             </button>
           </nav>
         </div>
@@ -475,6 +530,58 @@
         </div>
       </div>
 
+      <section class="panel parchment mp-wrap" id="meal-planner" aria-label="Meal Planner">
+        <div class="panel-inner">
+          <div class="panel-title"><h2>MEAL PLANNER</h2></div>
+          <p class="panel-tagline">A week of dinners from the Table — planned, costed and turned into one shopping list.</p>
+          <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+          <div class="mp-sticky" id="mp-sticky" aria-live="polite"></div>
+          <div class="mp-setup">
+            <div>
+              <label for="mp-shop">FAVOURITE SUPERMARKET</label>
+              <select class="tool-input" id="mp-shop">
+                <option value="0">Tesco</option>
+                <option value="1">Sainsbury's</option>
+                <option value="2">Asda</option>
+                <option value="3">Morrisons</option>
+                <option value="4">Aldi</option>
+                <option value="5">Lidl</option>
+                <option value="6">Farmfoods</option>
+                <option value="7">Home Bargains</option>
+              </select>
+            </div>
+            <div>
+              <label for="mp-budget">WEEKLY BUDGET (£)</label>
+              <input type="number" class="tool-input" id="mp-budget" min="0" step="1" inputmode="decimal" value="60" />
+            </div>
+            <div>
+              <label for="mp-people">COOKING FOR (PEOPLE)</label>
+              <input type="number" class="tool-input" id="mp-people" min="1" max="12" step="1" inputmode="numeric" value="4" />
+            </div>
+            <div>
+              <label for="mp-nights">NIGHTS TO PLAN</label>
+              <select class="tool-input" id="mp-nights">
+                <option value="1">1 night — Monday</option>
+                <option value="2">2 nights — Mon &amp; Tue</option>
+                <option value="3">3 nights — Mon to Wed</option>
+                <option value="4">4 nights — Mon to Thu</option>
+                <option value="5" selected>5 nights — Mon to Fri</option>
+                <option value="6">6 nights — Mon to Sat</option>
+                <option value="7">7 nights — the whole week</option>
+              </select>
+            </div>
+          </div>
+          <div class="mp-plan-row">
+            <button type="button" class="btn-gold" id="mp-plan-btn">PLAN MY WEEK</button>
+            <button type="button" class="btn-outline" id="mp-clear-btn">CLEAR WEEK</button>
+          </div>
+          <p class="mp-note">All prices are estimates based on typical supermarket prices — not live prices — so your real shop may cost a little more or less.</p>
+          <div class="mp-week" id="mp-week"></div>
+          <div class="mp-shop" id="mp-shop-list"></div>
+          <p class="mp-note">Your plan is saved on this device only, in this browser, so it is still here when you come back — it does not sync to your other devices.</p>
+        </div>
+      </section>
+
       <div class="tools-grid" id="wishlist-builder">
         <section class="panel parchment" id="wishlist-panel" aria-label="Wishlist">
           <div class="panel-inner">
@@ -525,6 +632,30 @@
 
       <p class="footer-line">ENJOY YOUR ALL-INCLUSIVE DINING EXPERIENCE</p>
     </main>
+
+    <div class="detail" id="mp-picker" hidden role="dialog" aria-modal="true" aria-labelledby="mp-picker-title">
+      <div class="detail-inner">
+        <div class="detail-top">
+          <button type="button" class="back-btn" id="mp-picker-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            BACK TO PLANNER
+          </button>
+        </div>
+        <div class="detail-frame">
+          <div class="parchment">
+            <div class="detail-body">
+              <p class="detail-collection" id="mp-picker-day">CHOOSE A DISH</p>
+              <h2 class="detail-name" id="mp-picker-title" style="font-size:26px;">Pick a dish</h2>
+              <div class="search-box" style="margin-top:16px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                <input type="search" id="mp-picker-search" placeholder="Search the 34 recipes…" aria-label="Search recipes for this day" />
+              </div>
+              <div class="mp-picker-list" id="mp-picker-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-name">
       <div class="detail-inner">
@@ -1659,6 +1790,602 @@
         renderTools();
         openRecipe(r.id);
       });
+
+      /* ---------- meal planner ---------- */
+      var MP_DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      var MP_SHOPS = [
+        { name: "Tesco", mult: 1 },
+        { name: "Sainsbury's", mult: 1.05 },
+        { name: "Asda", mult: 0.95 },
+        { name: "Morrisons", mult: 1 },
+        { name: "Aldi", mult: 0.9 },
+        { name: "Lidl", mult: 0.9 },
+        { name: "Farmfoods", mult: 0.9 },
+        { name: "Home Bargains", mult: 0.85 }
+      ];
+      var MP_AISLES = ["Fresh Produce", "Meat & Fish", "Dairy & Eggs", "Bakery", "Tinned & Dried", "Frozen", "Sauces & Spices", "Household"];
+      var MP_SIDE_NAMES = {
+        "Creamy Tuna Mayonnaise": true,
+        "Roasted Honey Balsamic Brussels Sprouts with Bacon": true,
+        "Honey-Roasted Carrots & Parsnips": true,
+        "Shredded Carrot Salad": true,
+        "Fresh Garden Salad": true,
+        "Classic Egg Fried Rice": true,
+        "Golden Vegetable Spring Rolls": true,
+        "Crispy Duck Rolls": true
+      };
+      function mpIsSide(r) { return !!MP_SIDE_NAMES[r.name]; }
+      function mpBaseServes(r) {
+        var m = String(r.servings || "").match(/\d+/);
+        var n = m ? Number(m[0]) : 0;
+        return n >= 1 ? n : 4;
+      }
+      function mpMoney(v) { return "£" + (Math.round(v * 100) / 100).toFixed(2); }
+      function mpTitle(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+      var MP_UNIT_MAP = {
+        g: ["g", 1], gram: ["g", 1], grams: ["g", 1], kg: ["g", 1000],
+        ml: ["ml", 1], l: ["ml", 1000], litre: ["ml", 1000], litres: ["ml", 1000], liter: ["ml", 1000],
+        pound: ["g", 454], pounds: ["g", 454], lb: ["g", 454], lbs: ["g", 454],
+        oz: ["g", 28], ounce: ["g", 28], ounces: ["g", 28],
+        tbsp: ["tbsp", 1], tablespoon: ["tbsp", 1], tablespoons: ["tbsp", 1], tbs: ["tbsp", 1],
+        tsp: ["tsp", 1], teaspoon: ["tsp", 1], teaspoons: ["tsp", 1],
+        cup: ["cup", 1], cups: ["cup", 1],
+        tin: ["tin", 1], tins: ["tin", 1], can: ["tin", 1], cans: ["tin", 1],
+        clove: ["clove", 1], cloves: ["clove", 1],
+        pack: ["pack", 1], packs: ["pack", 1], packet: ["pack", 1], packets: ["pack", 1],
+        bunch: ["bunch", 1], bunches: ["bunch", 1],
+        head: ["pc", 1], heads: ["pc", 1],
+        pinch: ["pinch", 1], dash: ["pinch", 1], splash: ["pinch", 1]
+      };
+      var MP_STOPWORDS = { fresh: 1, large: 1, small: 1, medium: 1, big: 1, finely: 1, roughly: 1, thinly: 1, thickly: 1, peeled: 1, grated: 1, chopped: 1, sliced: 1, diced: 1, minced: 1, crushed: 1, beaten: 1, boneless: 1, skinless: 1, tinned: 1, canned: 1, cooked: 1, raw: 1, whole: 1, halved: 1, soft: 1, light: 1, extra: 1, virgin: 1, ground: 1, dried: 1, hot: 1, cold: 1, warm: 1, good: 1, quality: 1, ripe: 1, baby: 1, of: 1, a: 1, an: 1, the: 1, and: 1, for: 1, to: 1, serve: 1, serving: 1, garnish: 1, plus: 1, about: 1, approximately: 1, heaped: 1, level: 1, rounded: 1, full: 1, fat: 1, "full-fat": 1, free: 1, range: 1, "free-range": 1, low: 1, reduced: 1, unsalted: 1, salted: 1, jar: 1, bottle: 1, carton: 1, tub: 1, cm: 1, piece: 1, pieces: 1 };
+      function mpSingular(w) {
+        if (w.length > 3 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+        if (/(oes|ches|shes|sses|xes|zes)$/.test(w)) return w.slice(0, -2);
+        if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1);
+        return w;
+      }
+      var MP_SYNONYMS = { "plain flour": "flour", "self raising flour": "flour", "vegetable oil": "oil", "sunflower oil": "oil", "rapeseed oil": "oil", "groundnut oil": "oil", "root ginger": "ginger" };
+      function mpCleanName(name) {
+        var s = String(name || "").toLowerCase().split(" or ")[0];
+        s = s.replace(/[^a-z0-9\s\-]/g, " ");
+        var words = s.split(/\s+/).filter(function (w) { return w && !MP_STOPWORDS[w] && !/^\d+(\.\d+)?$/.test(w); });
+        var out = words.map(mpSingular).join(" ").trim();
+        return MP_SYNONYMS[out] || out;
+      }
+      function mpParseIngredient(line) {
+        var raw = String(line || "").trim();
+        var text = raw.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+        text = text.replace(/(\d+(?:\.\d+)?|[¼⅓½⅔¾⅛])\s*(?:to|[-–])\s*(\d+(?:\.\d+)?|[¼⅓½⅔¾⅛])/g, "$2");
+        var qty = null, unit = "pc", name = text;
+        var m = text.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[¼⅓½⅔¾⅛])\s*([a-zA-Z]+)?\.?\s+(.+)$/);
+        if (m) {
+          var q = parseQuantity(m[1]);
+          var u = (m[2] || "").toLowerCase();
+          if (q !== null && MP_UNIT_MAP[u]) { qty = q * MP_UNIT_MAP[u][1]; unit = MP_UNIT_MAP[u][0]; name = m[3]; }
+          else if (q !== null && !m[2]) { qty = q; name = m[3]; }
+          else if (q !== null) { qty = q; name = m[2] + " " + m[3]; }
+        }
+        name = name.split(",")[0].trim();
+        return { qty: qty, unit: unit, name: mpCleanName(name), raw: raw };
+      }
+
+      var MP_PRICE_RULES = [
+        { re: /stock|broth/, rates: { ml: 0.001 }, flat: 0.6 },
+        { re: /coconut milk/, rates: { ml: 0.0025, tin: 1.0 }, flat: 1.0 },
+        { re: /chicken breast/, rates: { g: 0.0072 }, flat: 3.4 },
+        { re: /chicken thigh/, rates: { g: 0.005 }, flat: 3.0 },
+        { re: /chicken wing/, rates: { g: 0.0038 }, flat: 2.0 },
+        { re: /chicken/, rates: { g: 0.005, pc: 3.2 }, flat: 3.2 },
+        { re: /beef mince/, rates: { g: 0.008 }, flat: 3.6 },
+        { re: /mince/, rates: { g: 0.007 }, flat: 3.2 },
+        { re: /beef/, rates: { g: 0.009 }, flat: 3.6 },
+        { re: /pork belly/, rates: { g: 0.008 }, flat: 4.5 },
+        { re: /pork/, rates: { g: 0.006 }, flat: 3.0 },
+        { re: /lamb/, rates: { g: 0.0095 }, flat: 3.8 },
+        { re: /bacon/, rates: { g: 0.009 }, flat: 1.8 },
+        { re: /duck/, rates: { g: 0.013 }, flat: 5.0 },
+        { re: /rib/, rates: { g: 0.006 }, flat: 4.0 },
+        { re: /sausage/, rates: { g: 0.006, pc: 0.45 }, flat: 2.2 },
+        { re: /salmon/, rates: { g: 0.012 }, flat: 3.5 },
+        { re: /tuna/, rates: { tin: 1.1 }, flat: 2.2 },
+        { re: /egg/, rates: { pc: 0.26 }, flat: 1.5 },
+        { re: /cheese|cheddar|parmesan|mozzarella/, rates: { g: 0.009 }, flat: 1.8 },
+        { re: /butter/, rates: { g: 0.0085 }, flat: 1.6 },
+        { re: /cream/, rates: { ml: 0.002, g: 0.002 }, flat: 1.4 },
+        { re: /yoghurt|yogurt/, rates: { g: 0.002, ml: 0.002 }, flat: 1.0 },
+        { re: /milk/, rates: { ml: 0.0009 }, flat: 1.2 },
+        { re: /mayonnaise/, rates: { tbsp: 0.12 }, flat: 1.2 },
+        { re: /vermicelli|noodle/, rates: { g: 0.004 }, flat: 1.2 },
+        { re: /rice/, rates: { g: 0.0018 }, flat: 1.2 },
+        { re: /macaroni|pasta|spaghetti/, rates: { g: 0.0016 }, flat: 1.0 },
+        { re: /breadcrumb/, rates: { g: 0.003 }, flat: 1.0 },
+        { re: /flour/, rates: { g: 0.0009 }, flat: 0.9 },
+        { re: /tortilla|wrap/, rates: { pc: 0.3, pack: 1.8 }, flat: 1.8 },
+        { re: /bread/, rates: { pc: 0.15 }, flat: 1.2 },
+        { re: /lentil/, rates: { g: 0.002 }, flat: 1.0 },
+        { re: /bean/, rates: { g: 0.0016, tin: 0.75 }, flat: 1.0 },
+        { re: /tomato/, rates: { tin: 0.55, g: 0.002, pc: 0.35 }, flat: 0.8 },
+        { re: /passata/, rates: { g: 0.0015, ml: 0.0015 }, flat: 1.0 },
+        { re: /sweetcorn|corn/, rates: { tin: 0.7, g: 0.002 }, flat: 0.8 },
+        { re: /pea/, rates: { g: 0.0015 }, flat: 0.9 },
+        { re: /wrapper/, rates: { pc: 0.07, pack: 1.8 }, flat: 1.8 },
+        { re: /oil/, rates: { ml: 0.004, tbsp: 0.06, tsp: 0.03 }, flat: 0.9 },
+        { re: /honey/, rates: { tbsp: 0.25, tsp: 0.1 }, flat: 1.5 },
+        { re: /puree/, rates: { tbsp: 0.1 }, flat: 0.8 },
+        { re: /soy|hoisin|gochujang|paste|sauce/, rates: { tbsp: 0.18, tsp: 0.08, ml: 0.006 }, flat: 1.6 },
+        { re: /vinegar/, rates: { tbsp: 0.06, ml: 0.002 }, flat: 1.0 },
+        { re: /mustard/, rates: { tsp: 0.08, tbsp: 0.2 }, flat: 1.0 },
+        { re: /spring onion/, rates: { pc: 0.12, bunch: 0.65 }, flat: 0.65 },
+        { re: /onion/, rates: { pc: 0.28, g: 0.0012 }, flat: 0.3 },
+        { re: /garlic/, rates: { clove: 0.07, pc: 0.3 }, flat: 0.35 },
+        { re: /ginger/, rates: { g: 0.004 }, flat: 0.4 },
+        { re: /potato/, rates: { g: 0.0013 }, flat: 0.8 },
+        { re: /carrot/, rates: { g: 0.0009, pc: 0.14 }, flat: 0.5 },
+        { re: /black pepper|white pepper/, rates: { tsp: 0.09, tbsp: 0.25 }, flat: 0.5 },
+        { re: /pepper/, rates: { pc: 0.55, g: 0.004, tsp: 0.09 }, flat: 0.55 },
+        { re: /cabbage|sauerkraut/, rates: { g: 0.0012 }, flat: 1.0 },
+        { re: /lettuce|rocket|spinach/, rates: { pc: 0.9, g: 0.006 }, flat: 1.0 },
+        { re: /cucumber/, rates: { pc: 0.6 }, flat: 0.6 },
+        { re: /mushroom/, rates: { g: 0.005 }, flat: 1.4 },
+        { re: /leek/, rates: { pc: 0.6 }, flat: 0.8 },
+        { re: /celery/, rates: { pc: 0.2 }, flat: 0.7 },
+        { re: /lemon|lime/, rates: { pc: 0.35 }, flat: 0.35 },
+        { re: /chilli/, rates: { pc: 0.2, tsp: 0.09 }, flat: 0.3 },
+        { re: /sugar/, rates: { g: 0.001, tbsp: 0.03 }, flat: 0.8 },
+        { re: /cumin|paprika|turmeric|masala|spice|allspice|coriander|cinnamon|cardamom|clove|fennel|thyme|oregano|basil|herb|seasoning|salt|bay/, rates: { tsp: 0.08, tbsp: 0.22, pc: 0.1 }, flat: 0.5 }
+      ];
+      function mpPriceFor(p) {
+        for (var i = 0; i < MP_PRICE_RULES.length; i++) {
+          var rule = MP_PRICE_RULES[i];
+          if (rule.re.test(p.name)) {
+            if (p.qty !== null && rule.rates[p.unit] !== undefined) return Math.max(0.1, p.qty * rule.rates[p.unit]);
+            return rule.flat;
+          }
+        }
+        if (p.qty !== null) {
+          if (p.unit === "g" || p.unit === "ml") return Math.max(0.15, p.qty * 0.002);
+          if (p.unit === "tbsp" || p.unit === "tsp") return 0.15;
+          return Math.max(0.2, p.qty * 0.4);
+        }
+        return 0.8;
+      }
+      function mpAisleFor(name) {
+        var n = String(name || "").toLowerCase();
+        if (/foil|parchment|cling|kitchen roll|bin bag|washing|detergent|cleaning|sponge/.test(n)) return "Household";
+        if (/frozen|ice cream/.test(n)) return "Frozen";
+        if (/tuna|sweetcorn/.test(n)) return "Tinned & Dried";
+        if (/chicken|beef|pork|lamb|bacon|duck|rib|mince|sausage|ham|salmon|fish|prawn|meat|turkey/.test(n)) return "Meat & Fish";
+        if (/egg|milk|cheese|butter|cream|yoghurt|yogurt|cheddar|parmesan|mozzarella/.test(n)) return "Dairy & Eggs";
+        if (/tortilla|bread|wrap|pitta|naan|bun/.test(n)) return "Bakery";
+        if (/black pepper|white pepper/.test(n)) return "Sauces & Spices";
+        if (/onion|garlic|ginger|carrot|potato|cabbage|lettuce|cucumber|pepper|tomato|leek|mushroom|aubergine|squash|parsnip|sprout|celery|radish|lemon|lime|chilli|coriander|salad|spinach|courgette|avocado|herb|bamboo|chestnut/.test(n)) return "Fresh Produce";
+        if (/sauce|paste|oil|vinegar|honey|mustard|spice|cumin|paprika|turmeric|masala|seasoning|salt|puree|cinnamon|cardamom|clove|fennel|thyme|oregano|basil|bay|ketchup|mayonnaise/.test(n)) return "Sauces & Spices";
+        return "Tinned & Dried";
+      }
+
+      var MP_STORE_KEY = "gft-meal-planner-v1";
+      var mp = { shop: 0, budget: 60, people: 4, nights: 5, days: [null, null, null, null, null, null, null], extras: [], checked: {} };
+      function mpSave() {
+        try { window.localStorage.setItem(MP_STORE_KEY, JSON.stringify(mp)); } catch (e) {}
+      }
+      function mpLoad() {
+        var raw = null;
+        try { raw = window.localStorage.getItem(MP_STORE_KEY); } catch (e) {}
+        if (!raw) return;
+        try {
+          var d = JSON.parse(raw);
+          if (!d || typeof d !== "object") return;
+          if (MP_SHOPS[d.shop]) mp.shop = d.shop;
+          if (isFinite(Number(d.budget)) && Number(d.budget) >= 0) mp.budget = Number(d.budget);
+          if (isFinite(Number(d.people))) mp.people = Math.min(12, Math.max(1, Math.round(Number(d.people))));
+          if (isFinite(Number(d.nights))) mp.nights = Math.min(7, Math.max(1, Math.round(Number(d.nights))));
+          if (Object.prototype.toString.call(d.days) === "[object Array]") {
+            for (var i = 0; i < 7; i++) {
+              var e = d.days[i];
+              if (e && RECIPES[e.id]) mp.days[i] = { id: e.id, double: !!e.double };
+            }
+          }
+          if (Object.prototype.toString.call(d.extras) === "[object Array]") {
+            mp.extras = d.extras.filter(function (x) { return typeof x === "string" && !!x.trim(); }).slice(0, 60);
+          }
+          if (d.checked && typeof d.checked === "object") mp.checked = d.checked;
+        } catch (e) {}
+      }
+
+      var mpCostCache = {};
+      function mpDishCostBase(r) {
+        if (mpCostCache[r.id] !== undefined) return mpCostCache[r.id];
+        var total = 0;
+        lines(r.ingredients).forEach(function (l) { total += mpPriceFor(mpParseIngredient(l)); });
+        mpCostCache[r.id] = total;
+        return total;
+      }
+      function mpDishCost(r) {
+        return mpDishCostBase(r) * (mp.people / mpBaseServes(r)) * MP_SHOPS[mp.shop].mult;
+      }
+      function mpCovered(i) { return i > 0 && !!mp.days[i - 1] && !!mp.days[i - 1].double; }
+      function mpActive(i) { return i < mp.nights && !!mp.days[i] && !mpCovered(i); }
+      function mpEntryCost(i) {
+        var e = mp.days[i];
+        if (!e || !RECIPES[e.id]) return 0;
+        return mpDishCost(RECIPES[e.id]) * (e.double ? 2 : 1);
+      }
+      function mpFormatQty(g) {
+        if (!g.hasQty) return "";
+        var q = g.qty, u = g.unit;
+        if (u === "g") return q >= 1000 ? (Math.round(q / 100) / 10) + " kg " : Math.round(q) + " g ";
+        if (u === "ml") return q >= 1000 ? (Math.round(q / 100) / 10) + " l " : Math.round(q) + " ml ";
+        if (u === "pc") return formatQuantity(Math.round(q * 2) / 2) + " ";
+        if (u === "tin") return formatQuantity(q) + (q === 1 ? " tin " : " tins ");
+        if (u === "clove") return formatQuantity(q) + (q === 1 ? " clove " : " cloves ");
+        if (u === "pack") return formatQuantity(q) + (q === 1 ? " pack " : " packs ");
+        if (u === "bunch") return formatQuantity(q) + (q === 1 ? " bunch " : " bunches ");
+        if (u === "cup") return formatQuantity(q) + (q === 1 ? " cup " : " cups ");
+        if (u === "pinch") return formatQuantity(q) + " pinch ";
+        return formatQuantity(q) + " " + u + " ";
+      }
+      function mpBuildList() {
+        var groups = {}, keys = [];
+        var mult = MP_SHOPS[mp.shop].mult;
+        function addContribution(p, factor) {
+          if (!p.name) return;
+          var qty = p.qty !== null ? p.qty * factor : null;
+          var key = p.name + "|" + (qty !== null ? p.unit : "any");
+          var g = groups[key];
+          if (!g) { g = groups[key] = { key: key, name: p.name, unit: p.unit, qty: 0, hasQty: false, price: 0, count: 0, extra: false }; keys.push(key); }
+          if (qty !== null) { g.qty += qty; g.hasQty = true; }
+          g.price += mpPriceFor({ qty: qty, unit: p.unit, name: p.name }) * mult;
+          g.count += 1;
+        }
+        for (var i = 0; i < mp.nights; i++) {
+          if (!mpActive(i)) continue;
+          var e = mp.days[i];
+          var r = RECIPES[e.id];
+          var factor = (mp.people / mpBaseServes(r)) * (e.double ? 2 : 1);
+          lines(r.ingredients).forEach(function (l) { addContribution(mpParseIngredient(l), factor); });
+        }
+        var byAisle = {}, total = 0, count = 0;
+        keys.forEach(function (k) {
+          var g = groups[k];
+          var aisle = mpAisleFor(g.name);
+          if (!byAisle[aisle]) byAisle[aisle] = [];
+          byAisle[aisle].push(g);
+          total += g.price; count += 1;
+        });
+        mp.extras.forEach(function (name, idx) {
+          var aisle = mpAisleFor(name);
+          if (!byAisle[aisle]) byAisle[aisle] = [];
+          byAisle[aisle].push({ key: "extra:" + idx + ":" + name, name: name.toLowerCase(), display: name, unit: "pc", qty: 0, hasQty: false, price: 1.5, count: 0, extra: true, extraIndex: idx });
+          total += 1.5; count += 1;
+        });
+        return { byAisle: byAisle, total: total, count: count };
+      }
+      function mpBudgetMsg(total) {
+        if (!(mp.budget > 0)) return { text: "", cls: "" };
+        var diff = mp.budget - total;
+        if (diff >= 0) return { text: mpMoney(diff) + " under budget", cls: "under" };
+        return { text: mpMoney(-diff) + " over budget", cls: "over" };
+      }
+
+      var mpWeekEl = document.getElementById("mp-week");
+      var mpShopListEl = document.getElementById("mp-shop-list");
+      var mpStickyEl = document.getElementById("mp-sticky");
+      var mpShopSel = document.getElementById("mp-shop");
+      var mpBudgetEl = document.getElementById("mp-budget");
+      var mpPeopleEl = document.getElementById("mp-people");
+      var mpNightsEl = document.getElementById("mp-nights");
+      var mpPickerEl = document.getElementById("mp-picker");
+      var mpPickerListEl = document.getElementById("mp-picker-list");
+      var mpPickerSearchEl = document.getElementById("mp-picker-search");
+      var mpPickerDay = null;
+
+      function mpDayHTML(i) {
+        var dayName = MP_DAY_NAMES[i];
+        var head = '<div class="mp-day-head"><span class="mp-day-name">' + dayName.toUpperCase() + "</span>";
+        if (mpCovered(i) && mp.days[i - 1]) {
+          var prev = RECIPES[mp.days[i - 1].id];
+          return '<div class="mp-day covered">' + head + '<span class="mp-side-tag">LEFTOVERS</span></div>' +
+            '<button type="button" class="mp-dish" data-mp-viewprev="' + (i - 1) + '">' + esc(prev.name) + "</button>" +
+            '<p class="mp-leftover-note">Night two of yesterday\'s cook — no extra cooking and nothing more to buy. Tap the dish to see the recipe.</p>' +
+            '<div class="mp-actions"><button type="button" class="mp-mini" data-mp-act="uncover" data-day="' + i + '">MAKE IT A FRESH COOK INSTEAD</button></div></div>';
+        }
+        var e = mp.days[i];
+        if (!e || !RECIPES[e.id]) {
+          return '<div class="mp-day">' + head + "</div>" +
+            '<p class="mp-empty-day">No dinner planned yet.</p>' +
+            '<div class="mp-actions"><button type="button" class="mp-mini" data-mp-act="pick" data-day="' + i + '">PICK A DISH</button></div></div>';
+        }
+        var r = RECIPES[e.id];
+        var metaBits = [];
+        if (r.prep) metaBits.push("Prep " + r.prep);
+        if (r.cook) metaBits.push("Cook " + r.cook);
+        metaBits.push("Scaled for " + mp.people + (e.double ? " · double batch" : ""));
+        var moveOpts = '<option value="" selected>Move to…</option>';
+        for (var j = 0; j < mp.nights; j++) {
+          if (j !== i) moveOpts += '<option value="' + j + '">Swap with ' + MP_DAY_NAMES[j] + "</option>";
+        }
+        return '<div class="mp-day">' + head + '<span class="mp-day-cost">≈ ' + mpMoney(mpEntryCost(i)) + " est.</span></div>" +
+          '<button type="button" class="mp-dish" data-mp-view="' + i + '" aria-label="See the recipe for ' + esc(r.name) + ', scaled for ' + mp.people + '">' + esc(r.name) + "</button>" +
+          '<span class="mp-coll">' + esc(shortCollection(r.collection)) + " Collection" + (mpIsSide(r) ? ' <span class="mp-side-tag">SIDE</span>' : "") + "</span>" +
+          '<p class="mp-meta">' + esc(metaBits.join(" · ")) + "</p>" +
+          (e.double ? '<p class="mp-leftover-note">Cook once, eat twice — tomorrow is leftovers night.</p>' : "") +
+          '<div class="mp-actions">' +
+          '<button type="button" class="mp-mini" data-mp-act="swap" data-day="' + i + '">SWAP</button>' +
+          '<select class="mp-move" data-mp-move="' + i + '" aria-label="Move ' + esc(r.name) + ' to another day">' + moveOpts + "</select>" +
+          '<button type="button" class="mp-mini' + (e.double ? " on" : "") + '" data-mp-act="double" data-day="' + i + '" aria-pressed="' + !!e.double + '"' + (i + 1 >= mp.nights ? " disabled title=\"No next night in this plan\"" : "") + ">COOK ONCE, EAT TWICE</button>" +
+          '<button type="button" class="mp-mini" data-mp-act="remove" data-day="' + i + '">REMOVE</button>' +
+          "</div></div>";
+      }
+
+      function mpShopHTML(built) {
+        var h = '<p class="shop-head">' + ICON_BASKET + " SMART SHOPPING LIST" + (built.count ? " — " + built.count + " ITEMS" : "") + "</p>" +
+          '<p class="shop-intro">Built from your week\'s meals — shared ingredients are combined into one line and sorted by aisle for ' + esc(MP_SHOPS[mp.shop].name) + ". Prices are estimates, not live prices.</p>" +
+          '<div class="add-row"><input type="text" class="tool-input" id="mp-extra" placeholder="Add an extra — e.g. Kitchen roll" aria-label="Add an extra item to the meal planner shopping list" /><button type="button" class="btn-dark" data-mp-extra-add>ADD</button></div>';
+        if (!built.count) {
+          h += '<div class="tool-empty">' + ICON_BASKET + "<p>Nothing to buy yet — plan your week above and the list builds itself here.</p></div>";
+          return h;
+        }
+        MP_AISLES.forEach(function (aisle) {
+          var items = built.byAisle[aisle];
+          if (!items || !items.length) return;
+          h += '<div class="shop-group"><p class="sub-head">' + esc(aisle.toUpperCase()) + '</p><ul class="shop-list">' + items.map(function (g) {
+            var done = !!mp.checked[g.key];
+            var label = (g.hasQty ? mpFormatQty(g) : "") + (g.display || mpTitle(g.name)) + (g.count > 1 ? " (for " + g.count + " dishes)" : "");
+            return '<li class="mp-line"><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-mp-check="' + esc(g.key) + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(label) + '" /><span>' + esc(label) + '</span></label><span class="mp-price">≈ ' + mpMoney(g.price) + "</span>" +
+              (g.extra ? '<button type="button" class="x-btn" data-mp-extra-remove="' + g.extraIndex + '" aria-label="Remove ' + esc(g.display || g.name) + ' from the list">×</button>' : "") + "</li>";
+          }).join("") + "</ul></div>";
+        });
+        var bm = mpBudgetMsg(built.total);
+        h += '<div class="mp-total-row"><span>Estimated total</span><span>≈ ' + mpMoney(built.total) + "</span></div>" +
+          (mp.budget > 0 ? '<p class="mp-budget-msg ' + bm.cls + '" style="margin:6px 0 0;text-align:right;">' + esc(bm.text) + " — budget " + mpMoney(mp.budget) + "</p>" : "") +
+          '<div class="btn-row"><button type="button" class="btn-outline" data-mp-export="copy">COPY LIST</button><button type="button" class="btn-outline" data-mp-export="download">DOWNLOAD LIST</button></div>';
+        return h;
+      }
+
+      function mpRender() {
+        var built = mpBuildList();
+        var bm = mpBudgetMsg(built.total);
+        var planned = 0;
+        for (var d = 0; d < mp.nights; d++) if (mpActive(d)) planned++;
+        mpStickyEl.innerHTML = "<span>" + esc(MP_SHOPS[mp.shop].name.toUpperCase()) + "</span>" +
+          '<span class="mp-total">ESTIMATED SHOP ≈ ' + mpMoney(built.total) + "</span>" +
+          (mp.budget > 0 ? '<span class="' + bm.cls + '">BUDGET ' + mpMoney(mp.budget) + " · " + esc(bm.text.toUpperCase()) + "</span>" : "") +
+          "<span>" + planned + " DINNER" + (planned === 1 ? "" : "S") + " PLANNED</span>";
+        var wh = "";
+        for (var i = 0; i < mp.nights; i++) wh += mpDayHTML(i);
+        mpWeekEl.innerHTML = wh;
+        mpShopListEl.innerHTML = mpShopHTML(built);
+      }
+
+      function mpListText() {
+        var built = mpBuildList();
+        var out = ["The Grand Family Table — Meal Planner", ""];
+        out.push("Supermarket: " + MP_SHOPS[mp.shop].name + " · Cooking for " + mp.people + (mp.budget > 0 ? " · Budget " + mpMoney(mp.budget) : ""));
+        out.push("All prices are estimates based on typical supermarket prices — not live prices.", "");
+        out.push("THE WEEK");
+        for (var i = 0; i < mp.nights; i++) {
+          if (mpCovered(i) && mp.days[i - 1]) out.push(MP_DAY_NAMES[i] + ": Leftovers — " + RECIPES[mp.days[i - 1].id].name);
+          else if (mp.days[i] && RECIPES[mp.days[i].id]) out.push(MP_DAY_NAMES[i] + ": " + RECIPES[mp.days[i].id].name + " ≈ " + mpMoney(mpEntryCost(i)) + (mp.days[i].double ? " (cook once, eat twice)" : ""));
+          else out.push(MP_DAY_NAMES[i] + ": —");
+        }
+        out.push("", "SHOPPING LIST");
+        MP_AISLES.forEach(function (aisle) {
+          var items = built.byAisle[aisle];
+          if (!items || !items.length) return;
+          out.push("", aisle);
+          items.forEach(function (g) {
+            out.push("• " + (g.hasQty ? mpFormatQty(g) : "") + (g.display || mpTitle(g.name)) + (g.count > 1 ? " (for " + g.count + " dishes)" : "") + " — ≈ " + mpMoney(g.price));
+          });
+        });
+        var bm = mpBudgetMsg(built.total);
+        out.push("", "Estimated total: ≈ " + mpMoney(built.total) + (bm.text ? " (" + bm.text + ")" : ""));
+        return out.join("\n");
+      }
+
+      function mpAutoPlan() {
+        var seen = {}, pool = [];
+        RECIPES.forEach(function (r) {
+          if (!mpIsSide(r) && !seen[r.name]) { seen[r.name] = true; pool.push(r); }
+        });
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        var usedId = {}, usedColl = {}, total = 0;
+        for (var d = 0; d < mp.nights; d++) {
+          var best = null, bestScore = -Infinity;
+          pool.forEach(function (r) {
+            if (usedId[r.id]) return;
+            var cost = mpDishCost(r);
+            var score = Math.random() * 1.2 + (usedColl[r.collection] ? 0 : 2.5);
+            if (mp.budget > 0) score += total + cost <= mp.budget ? 0.8 : -3;
+            if (score > bestScore) { bestScore = score; best = r; }
+          });
+          if (!best) { mp.days[d] = null; continue; }
+          usedId[best.id] = true;
+          usedColl[best.collection] = true;
+          total += mpDishCost(best);
+          mp.days[d] = { id: best.id, double: false };
+        }
+        mpSave();
+        mpRender();
+      }
+
+      function mpViewEntry(entry, dbl) {
+        if (!entry || !RECIPES[entry.id]) return;
+        var r = RECIPES[entry.id];
+        openRecipe(entry.id);
+        var factor = (mp.people / mpBaseServes(r)) * (dbl ? 2 : 1);
+        scale = Math.round(factor * 100) / 100;
+        if (scale !== 1) { renderDetail(); syncDetailActions(); }
+      }
+
+      function mpRenderPicker() {
+        var q = mpPickerSearchEl.value.trim().toLowerCase();
+        var results = RECIPES.filter(function (r) {
+          if (!q) return true;
+          return r.name.toLowerCase().indexOf(q) !== -1 ||
+            r.collection.toLowerCase().indexOf(q) !== -1 ||
+            (r.ingredients || "").toLowerCase().indexOf(q) !== -1;
+        });
+        if (!results.length) {
+          mpPickerListEl.innerHTML = '<p class="tool-hint">No dishes match that search.</p>';
+          return;
+        }
+        mpPickerListEl.innerHTML = results.map(function (r) {
+          return '<button type="button" class="mp-picker-item" data-mp-pick="' + r.id + '"><span class="p-name">' + esc(r.name) +
+            '<span class="p-coll">' + esc(shortCollection(r.collection)) + " Collection" + (mpIsSide(r) ? " · Side dish" : "") + "</span></span>" +
+            (mpIsSide(r) ? '<span class="mp-side-tag">SIDE</span>' : "") +
+            '<span class="p-cost">≈ ' + mpMoney(mpDishCost(r)) + "</span></button>";
+        }).join("");
+      }
+      function mpOpenPicker(day) {
+        mpPickerDay = day;
+        document.getElementById("mp-picker-day").textContent = "CHOOSE A DISH FOR " + MP_DAY_NAMES[day].toUpperCase();
+        mpPickerSearchEl.value = "";
+        mpRenderPicker();
+        mpPickerEl.hidden = false;
+        document.body.style.overflow = "hidden";
+        mpPickerSearchEl.focus({ preventScroll: true });
+      }
+      function mpClosePicker() {
+        mpPickerEl.hidden = true;
+        if (detailEl.hidden) document.body.style.overflow = "";
+        mpPickerDay = null;
+      }
+
+      function mpAddExtra() {
+        var input = document.getElementById("mp-extra");
+        if (!input) return;
+        var v = input.value.trim();
+        if (!v) return;
+        mp.extras.push(v);
+        mpSave();
+        mpRender();
+        var again = document.getElementById("mp-extra");
+        if (again) again.focus();
+      }
+      function mpDownloadList() {
+        var blob = new Blob([mpListText()], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "meal-plan-shopping-list.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      }
+
+      mpWeekEl.addEventListener("click", function (e) {
+        var v = e.target.closest("[data-mp-view]");
+        if (v) { var vd = Number(v.getAttribute("data-mp-view")); if (mp.days[vd]) mpViewEntry(mp.days[vd], mp.days[vd].double); return; }
+        var vp = e.target.closest("[data-mp-viewprev]");
+        if (vp) { var pd = Number(vp.getAttribute("data-mp-viewprev")); if (mp.days[pd]) mpViewEntry(mp.days[pd], false); return; }
+        var act = e.target.closest("[data-mp-act]");
+        if (!act) return;
+        var day = Number(act.getAttribute("data-day"));
+        var kind = act.getAttribute("data-mp-act");
+        if (kind === "pick" || kind === "swap") mpOpenPicker(day);
+        else if (kind === "remove") { mp.days[day] = null; mpSave(); mpRender(); }
+        else if (kind === "double") { if (mp.days[day]) { mp.days[day].double = !mp.days[day].double; mpSave(); mpRender(); } }
+        else if (kind === "uncover") { if (mp.days[day - 1]) { mp.days[day - 1].double = false; mpSave(); mpRender(); } }
+      });
+      mpWeekEl.addEventListener("change", function (e) {
+        var mv = e.target.closest("[data-mp-move]");
+        if (!mv) return;
+        var from = Number(mv.getAttribute("data-mp-move"));
+        var to = Number(mv.value);
+        if (!mv.value || isNaN(to) || to === from) return;
+        var tmp = mp.days[from];
+        mp.days[from] = mp.days[to];
+        mp.days[to] = tmp;
+        mpSave();
+        mpRender();
+      });
+      mpShopListEl.addEventListener("click", function (e) {
+        var xr = e.target.closest("[data-mp-extra-remove]");
+        if (xr) { mp.extras.splice(Number(xr.getAttribute("data-mp-extra-remove")), 1); mpSave(); mpRender(); return; }
+        var ex = e.target.closest("[data-mp-export]");
+        if (ex) {
+          if (ex.getAttribute("data-mp-export") === "copy") {
+            copyText(mpListText(), function () {
+              ex.textContent = "COPIED!";
+              window.setTimeout(function () { ex.textContent = "COPY LIST"; }, 2000);
+            });
+          } else mpDownloadList();
+          return;
+        }
+        if (e.target.closest("[data-mp-extra-add]")) mpAddExtra();
+      });
+      mpShopListEl.addEventListener("keydown", function (e) {
+        if (e.target.id === "mp-extra" && e.key === "Enter") mpAddExtra();
+      });
+      mpShopListEl.addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-mp-check]");
+        if (!cb) return;
+        var key = cb.getAttribute("data-mp-check");
+        if (cb.checked) mp.checked[key] = true; else delete mp.checked[key];
+        mpSave();
+        var label = cb.closest("label");
+        if (label) label.classList.toggle("done", cb.checked);
+      });
+      mpShopSel.addEventListener("change", function () {
+        mp.shop = Number(mpShopSel.value) || 0;
+        mpSave();
+        mpRender();
+      });
+      mpBudgetEl.addEventListener("change", function () {
+        var v = parseFloat(mpBudgetEl.value);
+        mp.budget = isFinite(v) && v >= 0 ? v : 60;
+        mpBudgetEl.value = mp.budget;
+        mpSave();
+        mpRender();
+      });
+      mpPeopleEl.addEventListener("change", function () {
+        var v = Math.round(Number(mpPeopleEl.value));
+        if (!isFinite(v) || v < 1) v = 4;
+        if (v > 12) v = 12;
+        mp.people = v;
+        mpPeopleEl.value = v;
+        mpSave();
+        mpRender();
+      });
+      mpNightsEl.addEventListener("change", function () {
+        mp.nights = Number(mpNightsEl.value) || 5;
+        mpSave();
+        mpRender();
+      });
+      document.getElementById("mp-plan-btn").addEventListener("click", mpAutoPlan);
+      document.getElementById("mp-clear-btn").addEventListener("click", function () {
+        mp.days = [null, null, null, null, null, null, null];
+        mpSave();
+        mpRender();
+      });
+      document.getElementById("tb-plan").addEventListener("click", function () {
+        document.getElementById("meal-planner").scrollIntoView();
+      });
+      document.getElementById("mp-picker-back").addEventListener("click", mpClosePicker);
+      mpPickerSearchEl.addEventListener("input", mpRenderPicker);
+      mpPickerListEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-mp-pick]");
+        if (!b || mpPickerDay === null) return;
+        mp.days[mpPickerDay] = { id: Number(b.getAttribute("data-mp-pick")), double: false };
+        mpSave();
+        mpClosePicker();
+        mpRender();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !mpPickerEl.hidden) mpClosePicker();
+      });
+
+      mpLoad();
+      mpShopSel.value = String(mp.shop);
+      mpBudgetEl.value = mp.budget;
+      mpPeopleEl.value = mp.people;
+      mpNightsEl.value = String(mp.nights);
+      mpRender();
 
       renderMenu();
       renderTools();
