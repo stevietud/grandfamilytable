@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       :root {
         --bg: #0b0805;
@@ -204,6 +205,89 @@
       .notes-section h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: 0.14em; color: #241a06; }
       .notes-section p { margin: 8px 0 0; font-size: 18px; font-style: italic; line-height: 1.55; color: var(--ink-soft); white-space: pre-line; overflow-wrap: break-word; }
       .notes-section a { color: #7a5c14; }
+
+      /* ---------- collections label, dish actions, tools & bundle ---------- */
+      .collections-label { margin: 18px 0 0; text-align: center; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--dim); }
+      .collections-label + .jump-row { margin-top: 10px; }
+      .dish-row { cursor: default; }
+      .dish-open { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12px; padding: 0; background: none; border: none; font-family: var(--font-body); text-align: left; cursor: pointer; color: inherit; }
+      .dish-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+      .mini-btn { display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #7a5c14; background: none; padding: 0; color: #7a5c14; cursor: pointer; }
+      .mini-btn svg { width: 16px; height: 16px; }
+      .mini-btn.on { border-color: #14100a; background: #14100a; color: var(--gold-bright); }
+      .mini-btn.menu-on { border-color: var(--gold); background: var(--gold); color: #171106; }
+
+      .tools-grid { display: grid; align-items: start; gap: 24px; margin-top: 40px; scroll-margin-top: 16px; }
+      @media (min-width: 1024px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+      .tool-hint { margin: 8px 0 0; font-size: 15px; font-style: italic; line-height: 1.35; color: var(--ink-soft); }
+      .tool-note { margin: 8px 0 0; text-align: center; font-size: 13px; line-height: 1.4; color: #8a6d2f; }
+      .add-row { display: flex; gap: 8px; margin-top: 16px; }
+      .tool-input { min-width: 0; flex: 1; border-radius: 3px; border: 1px solid #a5853f; background: #fffaf0; padding: 8px 12px; font-family: var(--font-body); font-size: 17px; color: var(--ink); }
+      .tool-input::placeholder { color: #a08c5a; }
+      .tool-input:focus { border-color: #7a5c14; outline: none; }
+      .btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; border: 1px solid #14100a; background: #14100a; padding: 8px 18px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold-bright); cursor: pointer; }
+      .btn-dark:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; border: 1px solid #7a5c14; background: none; padding: 8px 16px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-soft); cursor: pointer; }
+      .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold); padding: 12px 24px; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #171106; cursor: pointer; box-shadow: 0 6px 20px rgba(201, 162, 39, 0.35); }
+      .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+      .btn-row.left { justify-content: flex-start; }
+      .sub-head { margin: 16px 0 0; font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-soft); }
+      .idea-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .idea-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; border-radius: 3px; background: rgba(255, 250, 240, 0.7); padding: 8px 12px; font-size: 17px; color: var(--ink); }
+      .x-btn { flex-shrink: 0; border: none; background: none; padding: 4px; color: #8a4a2f; cursor: pointer; font-size: 18px; line-height: 1; }
+      .wish-list { margin-top: 8px; }
+      .wish-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #d8c491; }
+      .wish-item:last-child { border-bottom: none; }
+      .wish-item img { width: 56px; height: 56px; flex-shrink: 0; border-radius: 3px; border: 1px solid #7a5c14; object-fit: cover; }
+      .wish-item .no-photo { display: flex; width: 56px; height: 56px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid #7a5c14; background: #14100a; }
+      .wish-item .no-photo svg { width: 24px; height: 24px; color: var(--gold); }
+      .wish-open { min-width: 0; flex: 1; border: none; background: none; padding: 0; font-family: var(--font-body); text-align: left; cursor: pointer; }
+      .wish-name { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 600; line-height: 1.3; color: #241a06; }
+      .wish-coll { display: block; font-size: 15px; font-style: italic; color: var(--ink-soft); }
+      .menu-add-btn { flex-shrink: 0; border-radius: 999px; border: 1px solid #7a5c14; background: none; padding: 6px 12px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+      .menu-add-btn.in { border-color: var(--gold); background: var(--gold); color: #171106; }
+      .tool-empty { padding: 24px 0 8px; text-align: center; }
+      .tool-empty svg { width: 36px; height: 36px; margin: 0 auto; color: #8a6d2f; }
+      .tool-empty p { max-width: 320px; margin: 12px auto 0; font-size: 18px; font-style: italic; line-height: 1.35; color: var(--ink-soft); }
+      .count-line { margin: 12px 0 0; text-align: center; font-size: 15px; font-weight: 500; color: #8a6d2f; }
+      .email-box { margin-top: 20px; border-top: 1px solid #d8c491; padding-top: 16px; text-align: center; }
+      .email-head { margin: 0; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-soft); }
+      .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .field-grid .full { grid-column: 1 / -1; }
+      .field-grid label { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-soft); }
+      .field-grid .tool-input { width: 100%; margin-top: 4px; }
+      .menu-group { margin-top: 16px; }
+      .menu-group ul { list-style: none; margin: 6px 0 0; padding: 0; }
+      .menu-group li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #d8c491; }
+      .menu-group li:last-child { border-bottom: none; }
+      .menu-dish { min-width: 0; flex: 1; border: none; background: none; padding: 0; font-family: var(--font-body); font-size: 17px; font-weight: 500; text-align: left; color: #241a06; cursor: pointer; }
+      .menu-dish .serves { font-size: 14px; font-style: italic; font-weight: 400; color: var(--ink-soft); }
+      .pdf-box { margin-top: 16px; border: 1px solid #7a5c14; border-radius: 3px; background: #14100a; padding: 16px; text-align: center; }
+      .pdf-box .pdf-head { margin: 0; font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--gold-bright); }
+      .pdf-box .pdf-text { margin: 6px 0 0; font-size: 16px; font-style: italic; line-height: 1.35; color: #e8d9ae; }
+      .pdf-box label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 15px; color: #e8d9ae; cursor: pointer; }
+      .pdf-box label input { width: 18px; height: 18px; accent-color: var(--gold); }
+      .pdf-box .btn-gold { margin-top: 12px; }
+      .pdf-box .tool-note { color: #b39b62; }
+      .picker { margin-top: 16px; border: 1px solid #d8c491; border-radius: 3px; background: rgba(255, 250, 240, 0.6); padding: 12px; }
+      .picker-list { max-height: 224px; overflow-y: auto; margin-top: 8px; }
+      .picker-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e8d9ae; font-size: 16px; color: var(--ink); }
+      .picker-item:last-child { border-bottom: none; }
+      .picker-item .p-name { min-width: 0; flex: 1; }
+      .picker-item .p-coll { font-size: 13px; font-style: italic; color: var(--ink-soft); }
+      .shop-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .shop-list label { display: flex; cursor: pointer; align-items: flex-start; gap: 10px; padding: 4px 4px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+      .shop-list label.done { color: #8a7a52; text-decoration: line-through; }
+      .shop-list input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #7a5c14; }
+      .shop-wrap { margin-top: 24px; border-top: 1px solid #d8c491; padding-top: 16px; }
+      .shop-head { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: #241a06; }
+      .shop-head svg { width: 16px; height: 16px; }
+      .bundle { max-width: 768px; margin: 40px auto 0; padding: 4px; box-shadow: 0 18px 50px rgba(0,0,0,0.55); }
+      .bundle-inner { border: 1px solid #7a5c14; padding: 24px 20px; text-align: center; }
+      .bundle .body-text { margin: 12px 0 0; font-size: 18px; font-style: italic; line-height: 1.4; color: var(--ink-soft); }
+      .bundle .btn-gold { margin-top: 16px; background: #14100a; border-color: #14100a; color: var(--gold-bright); box-shadow: none; }
+      .detail-actions { display: flex; gap: 8px; }
     </style>
   </head>
   <body>
@@ -231,6 +315,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input type="search" id="search" placeholder="Search dishes or ingredients…" aria-label="Search dishes or ingredients" />
         </div>
+        <p class="collections-label">THE COLLECTIONS</p>
         <nav class="jump-row" aria-label="Collections" id="jump-row"></nav>
       </div>
 
@@ -247,6 +332,63 @@
         </div>
       </div>
 
+      <div class="tools-grid" id="wishlist-builder">
+        <section class="panel parchment" aria-label="Wishlist">
+          <div class="panel-inner">
+            <div class="panel-title"><h2>THE WISHLIST</h2></div>
+            <p class="panel-tagline">Dishes you want to try, cook next, or find a recipe for.</p>
+            <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+            <div class="add-row">
+              <input type="text" class="tool-input" id="wish-input" placeholder="Add a dish you wish for — e.g. Beef Wellington" aria-label="Add a wishlist idea" />
+              <button type="button" class="btn-dark" id="wish-add">ADD</button>
+            </div>
+            <p class="tool-hint">Tap the bookmark on any dish to save it here, or jot down an idea above.</p>
+            <div id="wish-body"></div>
+            <div class="email-box">
+              <p class="email-head">EMAIL YOUR WISHLIST</p>
+              <p class="tool-hint" style="text-align:center;">Send it to stevietud@sky.com</p>
+              <div class="btn-row">
+                <button type="button" class="btn-dark" id="wish-email">EMAIL TO STEVIETUD@SKY.COM</button>
+                <button type="button" class="btn-outline" id="wish-copy">COPY FOR EMAIL</button>
+              </div>
+              <p class="tool-note" id="wish-email-note">Opens your email app — nothing is sent until you press Send there.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel parchment" aria-label="Menu Builder">
+          <div class="panel-inner">
+            <div class="panel-title"><h2>MENU BUILDER</h2></div>
+            <p class="panel-tagline">Build tonight's menu — pick dishes, see the shopping list, then export a beautiful menu as a PDF to print or share.</p>
+            <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+            <div class="field-grid">
+              <div class="full">
+                <label for="menu-title">MENU NAME</label>
+                <input type="text" class="tool-input" id="menu-title" value="Family Dinner" placeholder="e.g. Sunday Family Dinner" />
+              </div>
+              <div>
+                <label for="menu-guests">GUESTS</label>
+                <input type="text" class="tool-input" id="menu-guests" value="4" placeholder="4" inputmode="numeric" />
+              </div>
+              <div>
+                <label for="menu-occasion">OCCASION / DATE</label>
+                <input type="text" class="tool-input" id="menu-occasion" placeholder="Sat 14 Dec" />
+              </div>
+            </div>
+            <div id="menu-body"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bundle parchment">
+        <div class="bundle-inner">
+          <div class="closing-bar"><p>TAKE THE TABLE WITH YOU</p></div>
+          <p class="body-text">This page is the whole bundle in one file — every collection, every recipe and all 24 dish photos are inside it. Download it, save it as index.html, and it opens anywhere, no account needed.</p>
+          <button type="button" class="btn-gold" id="bundle-download">DOWNLOAD THE BUNDLE (INDEX.HTML)</button>
+          <p class="tool-note" id="bundle-note">Your wishlist and menu live on this page for this visit — the PDF, email and copy buttons are how you keep them.</p>
+        </div>
+      </div>
+
       <p class="footer-line">ENJOY YOUR ALL-INCLUSIVE DINING EXPERIENCE</p>
     </main>
 
@@ -257,6 +399,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             THE MENU
           </button>
+          <div class="detail-actions">
+            <button type="button" class="back-btn" id="detail-wish" aria-pressed="false">BOOKMARK</button>
+            <button type="button" class="back-btn" id="detail-menu" aria-pressed="false">+ MENU</button>
+          </div>
         </div>
         <div class="detail-frame">
           <div class="parchment" id="detail-content"></div>
@@ -277,6 +423,7 @@
         { name: "The American Collection", tagline: "Big, bold flavours from across the Atlantic." },
         { name: "The Asian Collection", tagline: "An exciting selection of Asian-inspired favourites." },
         { name: "The Indian Collection", tagline: "Fragrant curries, tandoori favourites and warming spices from India." },
+        { name: "The Mexican Collection", tagline: "Bold, vibrant flavours from Mexico — tacos, enchiladas and fiesta favourites." },
         { name: "The Christmas Collection", tagline: "Festive favourites for the most wonderful table of the year." }
       ];
 
@@ -362,12 +509,30 @@
 
       RECIPES.forEach(function (r, i) { r.id = i; });
 
+      /* ---------- wishlist & menu builder state (kept on this page for this visit) ---------- */
+      var wishlistSet = {};
+      var menuSet = {};
+      var customWishes = [];
+      var checkedShopping = {};
+      var pickerOpen = false;
+      var pickerQuery = "";
+
       /* ---------- icons ---------- */
       var ICON_CLOCHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 19h20"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>';
       var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
       var ICON_USERS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>';
       var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
       var ICON_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5-3.5 5.6-3.5 9.5a3.5 3.5 0 0 0 7 0c0-1.2-.5-2.1-1.2-3 .3 2.5-.8 3.6-1.8 4C13.6 9.5 14 6 12 3z"/><path d="M8.5 20.5a6.5 6.5 0 0 1-2.5-5C6 11 10 9 12 3c2 6 6 8 6 12.5a6.5 6.5 0 0 1-2.5 5" stroke="none"/></svg>';
+
+      var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+      var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+      var ICON_BASKET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 8L12 3.5L15.5 8"/><path d="M9.5 12v3.5M14.5 12v3.5"/></svg>';
+      function bookmarkSVG(filled) {
+        return '<svg viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg>';
+      }
+      function shortCollection(name) {
+        return name.replace("The ", "").replace(" Collection", "");
+      }
 
       function esc(s) {
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -434,7 +599,10 @@
           } else {
             html += '<div class="dish-list">' + dishes.map(function (r) {
               var hasRecipe = r.ingredients || r.method;
-              return '<button type="button" class="dish-row" data-open="' + r.id + '" aria-label="View the recipe for ' + esc(r.name) + '">' +
+              var wished = !!wishlistSet[r.id];
+              var inMenu = !!menuSet[r.id];
+              return '<div class="dish-row">' +
+                '<button type="button" class="dish-open" data-open="' + r.id + '" aria-label="View the recipe for ' + esc(r.name) + '">' +
                 (r.photo
                   ? '<img src="' + PHOTOS[r.photo] + '" alt="' + esc(r.name) + '" loading="lazy" />'
                   : '<span class="no-photo">' + ICON_CLOCHE + "</span>") +
@@ -442,7 +610,11 @@
                 (r.description ? '<span class="dish-desc">' + esc(r.description) + "</span>" : "") +
                 metaHTML(r) +
                 (!hasRecipe ? '<span class="dish-todo">Recipe still to be added</span>' : "") +
-                "</span>" + ICON_CHEV + "</button>";
+                "</span>" + ICON_CHEV + "</button>" +
+                '<span class="dish-actions">' +
+                '<button type="button" class="mini-btn' + (wished ? " on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? "Remove " : "Add ") + esc(r.name) + (wished ? " from the wishlist" : " to the wishlist") + '">' + bookmarkSVG(wished) + "</button>" +
+                '<button type="button" class="mini-btn' + (inMenu ? " menu-on" : "") + '" data-menu="' + r.id + '" aria-pressed="' + inMenu + '" aria-label="' + (inMenu ? "Remove " : "Add ") + esc(r.name) + (inMenu ? " from your menu" : " to your menu") + '">' + (inMenu ? ICON_CHECK : ICON_PLUS) + "</button>" +
+                "</span></div>";
             }).join("") + "</div>";
           }
           html += "</div>";
@@ -454,6 +626,10 @@
 
       searchEl.addEventListener("input", renderMenu);
       collectionsEl.addEventListener("click", function (e) {
+        var w = e.target.closest("[data-wish]");
+        if (w) { toggleWishlist(Number(w.getAttribute("data-wish"))); return; }
+        var m = e.target.closest("[data-menu]");
+        if (m) { toggleMenu(Number(m.getAttribute("data-menu"))); return; }
         var btn = e.target.closest("[data-open]");
         if (btn) openRecipe(Number(btn.getAttribute("data-open")));
       });
@@ -566,6 +742,7 @@
         checkedSet = {};
         cookMode = false;
         renderDetail();
+        syncDetailActions();
         detailEl.hidden = false;
         detailEl.scrollTop = 0;
         document.body.style.overflow = "hidden";
@@ -597,7 +774,417 @@
         if (label) label.classList.toggle("done", cb.checked);
       });
 
+      /* ---------- wishlist & menu builder ---------- */
+      var wishBody = document.getElementById("wish-body");
+      var menuBody = document.getElementById("menu-body");
+      var includeShopping = true;
+
+      function syncDetailActions() {
+        if (!current) return;
+        var w = document.getElementById("detail-wish");
+        var m = document.getElementById("detail-menu");
+        var wished = !!wishlistSet[current.id];
+        var inMenu = !!menuSet[current.id];
+        w.textContent = wished ? "BOOKMARKED" : "BOOKMARK";
+        w.setAttribute("aria-pressed", wished);
+        w.setAttribute("aria-label", (wished ? "Remove " : "Add ") + current.name + (wished ? " from the wishlist" : " to the wishlist"));
+        m.textContent = inMenu ? "IN MENU ✓" : "+ MENU";
+        m.setAttribute("aria-pressed", inMenu);
+        m.setAttribute("aria-label", (inMenu ? "Remove " : "Add ") + current.name + (inMenu ? " from your menu" : " to your menu"));
+      }
+      function toggleWishlist(id) {
+        if (wishlistSet[id]) delete wishlistSet[id]; else wishlistSet[id] = true;
+        renderMenu(); renderTools(); syncDetailActions();
+      }
+      function toggleMenu(id) {
+        if (menuSet[id]) delete menuSet[id]; else menuSet[id] = true;
+        checkedShopping = {};
+        renderMenu(); renderTools(); syncDetailActions();
+      }
+      function selectedRecipes() {
+        return RECIPES.filter(function (r) { return !!menuSet[r.id]; });
+      }
+      function groupedSelected() {
+        var out = [];
+        COLLECTIONS.forEach(function (c) {
+          var items = RECIPES.filter(function (r) { return r.collection === c.name && menuSet[r.id]; });
+          if (items.length) out.push([c.name, items]);
+        });
+        return out;
+      }
+      function shoppingLines() {
+        var out = [];
+        selectedRecipes().forEach(function (r) {
+          lines(r.ingredients).forEach(function (l) { out.push(l); });
+        });
+        return out;
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        ta.remove();
+      }
+      function copyText(text, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }
+      function wishlistText() {
+        var wished = RECIPES.filter(function (r) { return !!wishlistSet[r.id]; });
+        var out = ["The Grand Family Table — Wishlist", ""];
+        if (wished.length) {
+          out.push("Dishes on my wishlist:", "");
+          wished.forEach(function (r) {
+            out.push("• " + r.name + " (" + shortCollection(r.collection) + ")");
+            if (r.description) out.push("  " + r.description);
+          });
+          out.push("");
+        }
+        if (customWishes.length) {
+          out.push("Ideas to find:", "");
+          customWishes.forEach(function (w) { out.push("• " + w); });
+          out.push("");
+        }
+        out.push("—", "Sent from The Grand Family Table");
+        return out.join("\n");
+      }
+
+      function renderPickerList() {
+        var listEl = document.getElementById("picker-list");
+        if (!listEl) return;
+        var q = pickerQuery.trim().toLowerCase();
+        var results = RECIPES.filter(function (r) {
+          if (menuSet[r.id]) return false;
+          if (!q) return true;
+          return r.name.toLowerCase().indexOf(q) !== -1 || r.collection.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 30);
+        if (!results.length) {
+          listEl.innerHTML = '<p class="tool-hint">No more dishes match.</p>';
+          return;
+        }
+        listEl.innerHTML = results.map(function (r) {
+          return '<div class="picker-item"><span class="p-name">' + esc(r.name) + ' <span class="p-coll">' + esc(shortCollection(r.collection)) + '</span></span>' +
+            '<button type="button" class="menu-add-btn" data-menu="' + r.id + '" aria-label="Add ' + esc(r.name) + ' to your menu">Add</button></div>';
+        }).join("");
+      }
+
+      function renderTools() {
+        /* wishlist */
+        var wished = RECIPES.filter(function (r) { return !!wishlistSet[r.id]; });
+        var wh = "";
+        if (customWishes.length) {
+          wh += '<p class="sub-head">IDEAS TO FIND</p><ul class="idea-list">' + customWishes.map(function (w, i) {
+            return "<li><span>" + esc(w) + '</span><button type="button" class="x-btn" data-idea="' + i + '" aria-label="Remove ' + esc(w) + ' from wishlist ideas">×</button></li>';
+          }).join("") + "</ul>";
+        }
+        if (!wished.length && !customWishes.length) {
+          wh += '<div class="tool-empty">' + bookmarkSVG(false) + "<p>Your wishlist is empty — bookmark a dish you fancy and it will wait for you here.</p></div>";
+        } else if (wished.length) {
+          wh += '<div class="wish-list">' + wished.map(function (r) {
+            var inMenu = !!menuSet[r.id];
+            return '<div class="wish-item">' +
+              (r.photo ? '<img src="' + PHOTOS[r.photo] + '" alt="' + esc(r.name) + '" loading="lazy" />' : '<span class="no-photo">' + ICON_CLOCHE + "</span>") +
+              '<button type="button" class="wish-open" data-open-wish="' + r.id + '" aria-label="View ' + esc(r.name) + '"><span class="wish-name">' + esc(r.name) + '</span><span class="wish-coll">' + esc(shortCollection(r.collection)) + "</span></button>" +
+              '<button type="button" class="menu-add-btn' + (inMenu ? " in" : "") + '" data-menu="' + r.id + '" aria-label="' + (inMenu ? "Remove " : "Add ") + esc(r.name) + (inMenu ? " from your menu" : " to your menu") + '">' + (inMenu ? "In Menu ✓" : "+ Menu") + "</button>" +
+              '<button type="button" class="x-btn" data-unwish="' + r.id + '" aria-label="Remove ' + esc(r.name) + ' from the wishlist">×</button></div>';
+          }).join("") + "</div>" +
+          '<p class="count-line">' + wished.length + " dish" + (wished.length !== 1 ? "es" : "") + " on your wishlist</p>";
+        }
+        wishBody.innerHTML = wh;
+        var hasWish = wished.length > 0 || customWishes.length > 0;
+        document.getElementById("wish-email").disabled = !hasWish;
+        document.getElementById("wish-copy").disabled = !hasWish;
+
+        /* menu builder */
+        var selected = selectedRecipes();
+        var grouped = groupedSelected();
+        var shop = shoppingLines();
+        var mh = "";
+        if (!selected.length) {
+          mh += '<div class="tool-empty">' + ICON_CLOCHE + "<p>No dishes in this menu yet. Tap + on any dish, add from your wishlist, or pick below.</p></div>";
+        } else {
+          grouped.forEach(function (pair) {
+            mh += '<div class="menu-group"><p class="sub-head">' + esc(pair[0].toUpperCase()) + '</p><ul>' + pair[1].map(function (r) {
+              return '<li><button type="button" class="menu-dish" data-open="' + r.id + '" aria-label="View ' + esc(r.name) + '">' + esc(r.name) +
+                (r.servings ? ' <span class="serves">· serves ' + esc(r.servings) + "</span>" : "") + '</button>' +
+                '<button type="button" class="x-btn" data-menu="' + r.id + '" aria-label="Remove ' + esc(r.name) + ' from your menu">×</button></li>';
+            }).join("") + "</ul></div>";
+          });
+        }
+        mh += '<div class="btn-row left"><button type="button" class="btn-dark" data-act="picker" aria-expanded="' + pickerOpen + '">' + (pickerOpen ? "HIDE DISHES" : "+ ADD DISHES") + "</button>";
+        if (selected.length) {
+          mh += '<button type="button" class="btn-outline" data-act="copy">COPY MENU</button>' +
+            '<button type="button" class="btn-outline" data-act="clear">CLEAR</button>';
+        }
+        mh += "</div>";
+        if (selected.length) {
+          mh += '<div class="pdf-box"><p class="pdf-head">YOUR PRINTED MENU</p>' +
+            '<p class="pdf-text">A smart black-and-gold menu in the same style as the site — ready to print, save or share.</p>' +
+            '<label><input type="checkbox" id="pdf-include" aria-label="Include shopping list in the PDF"' + (includeShopping ? " checked" : "") + " /> Include the shopping list as a second page" +
+            (shop.length ? ' <span>(' + shop.length + " items)</span>" : "") + "</label>" +
+            '<button type="button" class="btn-gold" data-act="pdf">EXPORT MENU AS PDF</button>' +
+            '<p class="tool-note" id="pdf-note"></p></div>';
+        }
+        if (pickerOpen) {
+          mh += '<div class="picker"><input type="text" class="tool-input" id="picker-search" placeholder="Search dishes to add…" aria-label="Search dishes to add to menu" value="' + esc(pickerQuery) + '" /><div class="picker-list" id="picker-list"></div></div>';
+        }
+        if (shop.length) {
+          mh += '<div class="shop-wrap"><p class="shop-head">' + ICON_BASKET + " SHOPPING LIST — " + shop.length + ' ITEMS</p><ul class="shop-list">' + shop.map(function (line, i) {
+            var done = !!checkedShopping[i];
+            return '<li><label class="' + (done ? "done" : "") + '"><input type="checkbox" data-shop="' + i + '"' + (done ? " checked" : "") + ' aria-label="Tick off ' + esc(line) + '" /><span>' + esc(line) + "</span></label></li>";
+          }).join("") + "</ul></div>";
+        }
+        menuBody.innerHTML = mh;
+        if (pickerOpen) renderPickerList();
+      }
+
+      /* ---------- PDF menu export (same design as the family site) ---------- */
+      function generateMenuPdf() {
+        var note = document.getElementById("pdf-note");
+        var JsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!JsPDF) {
+          if (note) note.textContent = "The PDF maker couldn't load — check your connection and try again, or use Copy Menu.";
+          return;
+        }
+        var menuTitle = (document.getElementById("menu-title").value || "Family Dinner").trim() || "Family Dinner";
+        var guests = document.getElementById("menu-guests").value.trim();
+        var occasion = document.getElementById("menu-occasion").value.trim();
+        var grouped = groupedSelected();
+        var shop = shoppingLines();
+        var doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        var pageW = 210, pageH = 297, margin = 18;
+        var contentW = pageW - margin * 2, centerX = pageW / 2, y = 0;
+        var GOLD = [201, 162, 39], GOLD_DEEP = [122, 92, 20], GOLD_BRIGHT = [238, 214, 136];
+        var INK = [43, 32, 16], INK_SOFT = [93, 74, 38], DARK = [20, 16, 10], PARCH = [248, 238, 214];
+        function drawPageFrame() {
+          doc.setFillColor(PARCH[0], PARCH[1], PARCH[2]);
+          doc.rect(0, 0, pageW, pageH, "F");
+          doc.setDrawColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+          doc.setLineWidth(0.7); doc.rect(10, 10, pageW - 20, pageH - 20);
+          doc.setLineWidth(0.3); doc.rect(12.5, 12.5, pageW - 25, pageH - 25);
+        }
+        function newPage() { doc.addPage(); drawPageFrame(); y = 24; }
+        function ensureSpace(needed) { if (y + needed > pageH - 22) newPage(); }
+        function goldRule(atY, width) {
+          width = width || 52;
+          doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
+          doc.setLineWidth(0.4);
+          doc.line(centerX - width / 2, atY, centerX + width / 2, atY);
+          doc.line(centerX - width / 2, atY + 1.6, centerX + width / 2, atY + 1.6);
+          doc.setFillColor(GOLD[0], GOLD[1], GOLD[2]);
+          doc.rect(centerX - 1.2, atY - 0.4, 2.4, 2.4, "F");
+        }
+        drawPageFrame(); y = 26;
+        doc.setFont("times", "normal"); doc.setFontSize(9);
+        doc.setTextColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+        doc.text("T H E   G R A N D   F A M I L Y   T A B L E", centerX, y, { align: "center" });
+        y += 5;
+        doc.setFontSize(8); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+        doc.text("ALL-INCLUSIVE DINING EXPERIENCE", centerX, y, { align: "center" });
+        y += 8; goldRule(y, 60); y += 10;
+        doc.setFont("times", "bold"); doc.setTextColor(INK[0], INK[1], INK[2]);
+        doc.setFontSize(28);
+        doc.splitTextToSize(menuTitle, contentW - 6).forEach(function (line) { doc.text(line, centerX, y, { align: "center" }); y += 9; });
+        y += 1;
+        if (occasion) {
+          doc.setFont("times", "italic"); doc.setFontSize(13); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+          doc.splitTextToSize(occasion, contentW - 10).forEach(function (line) { doc.text(line, centerX, y, { align: "center" }); y += 5.5; });
+        }
+        if (guests) {
+          doc.setFont("times", "normal"); doc.setFontSize(11); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+          doc.text("For " + guests + " guest" + (guests === "1" ? "" : "s"), centerX, y + 1, { align: "center" });
+          y += 6;
+        }
+        y += 4; goldRule(y, 44); y += 9;
+        doc.setFont("times", "italic"); doc.setFontSize(11); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+        doc.text("An exceptional selection of family favourites", centerX, y, { align: "center" });
+        y += 5;
+        doc.text("and flavours from around the world.", centerX, y, { align: "center" });
+        y += 10;
+        grouped.forEach(function (pair) {
+          var collection = pair[0], items = pair[1];
+          ensureSpace(28);
+          doc.setFillColor(DARK[0], DARK[1], DARK[2]);
+          doc.rect(margin, y - 6, contentW, 10, "F");
+          doc.setFont("times", "bold"); doc.setFontSize(12);
+          doc.setTextColor(GOLD_BRIGHT[0], GOLD_BRIGHT[1], GOLD_BRIGHT[2]);
+          doc.text(collection.toUpperCase(), centerX, y + 0.5, { align: "center" });
+          y += 7;
+          var col = COLLECTIONS.filter(function (c) { return c.name === collection; })[0];
+          if (col && col.tagline) {
+            doc.setFont("times", "italic"); doc.setFontSize(10); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+            doc.splitTextToSize(col.tagline, contentW - 12).forEach(function (line) { ensureSpace(5); doc.text(line, centerX, y, { align: "center" }); y += 4.5; });
+            y += 2;
+          }
+          items.forEach(function (r) {
+            var descLines = r.description ? doc.splitTextToSize(r.description, contentW - 18) : [];
+            ensureSpace(7 + descLines.length * 4.8 + ((r.servings || r.prep || r.cook) ? 5 : 0) + 3);
+            doc.setFont("times", "bold"); doc.setFontSize(14.5); doc.setTextColor(INK[0], INK[1], INK[2]);
+            doc.splitTextToSize(r.name, contentW - 8).forEach(function (line) { doc.text(line, centerX, y, { align: "center" }); y += 5.8; });
+            if (descLines.length) {
+              doc.setFont("times", "italic"); doc.setFontSize(11); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+              descLines.forEach(function (line) { doc.text(line, centerX, y, { align: "center" }); y += 4.8; });
+            }
+            var metaBits = [];
+            if (r.servings) metaBits.push("Serves " + r.servings);
+            if (r.prep) metaBits.push("Prep " + r.prep);
+            if (r.cook) metaBits.push("Cook " + r.cook);
+            if (metaBits.length) {
+              doc.setFont("times", "normal"); doc.setFontSize(9); doc.setTextColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+              doc.text(metaBits.join("   •   "), centerX, y + 0.5, { align: "center" });
+              y += 5;
+            }
+            y += 3.5;
+          });
+          y += 4;
+        });
+        ensureSpace(16); y += 2; goldRule(y, 44); y += 8;
+        doc.setFont("times", "bold"); doc.setFontSize(10); doc.setTextColor(INK[0], INK[1], INK[2]);
+        doc.text("THE GRAND FAMILY TABLE", centerX, y, { align: "center" });
+        y += 5;
+        doc.setFont("times", "italic"); doc.setFontSize(10.5); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+        doc.text("Great food. Wonderful company. Unforgettable family moments.", centerX, y, { align: "center" });
+        if (includeShopping && shop.length) {
+          newPage();
+          doc.setFont("times", "normal"); doc.setFontSize(9); doc.setTextColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+          doc.text("T H E   G R A N D   F A M I L Y   T A B L E", centerX, y, { align: "center" });
+          y += 8;
+          doc.setFont("times", "bold"); doc.setFontSize(22); doc.setTextColor(INK[0], INK[1], INK[2]);
+          doc.text("Shopping List", centerX, y, { align: "center" });
+          y += 6;
+          doc.setFont("times", "italic"); doc.setFontSize(11); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+          doc.text("For " + menuTitle + (occasion ? " — " + occasion : ""), centerX, y, { align: "center" });
+          y += 6; goldRule(y, 44); y += 10;
+          doc.setFont("times", "normal"); doc.setFontSize(11); doc.setTextColor(INK[0], INK[1], INK[2]);
+          shop.forEach(function (line) {
+            var wrapped = doc.splitTextToSize(line, contentW - 12);
+            ensureSpace(Math.max(6, wrapped.length * 5 + 1));
+            doc.setDrawColor(GOLD_DEEP[0], GOLD_DEEP[1], GOLD_DEEP[2]);
+            doc.setLineWidth(0.35);
+            doc.rect(margin, y - 3.6, 4, 4);
+            wrapped.forEach(function (wline, idx) {
+              doc.text(wline, margin + 7, y, { align: "left" });
+              if (idx < wrapped.length - 1) y += 5;
+            });
+            y += 6.5;
+          });
+          y += 4;
+          doc.setFont("times", "italic"); doc.setFontSize(10); doc.setTextColor(INK_SOFT[0], INK_SOFT[1], INK_SOFT[2]);
+          doc.text(shop.length + " item" + (shop.length !== 1 ? "s" : "") + " to buy", centerX, y, { align: "center" });
+        }
+        var safeName = menuTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "family-menu";
+        doc.save(safeName + ".pdf");
+        if (note) note.textContent = "Check your downloads — your menu PDF is ready to print.";
+      }
+
+      /* ---------- tool events ---------- */
+      function addCustomWish() {
+        var input = document.getElementById("wish-input");
+        var v = input.value.trim();
+        if (!v) return;
+        customWishes.push(v);
+        input.value = "";
+        renderTools();
+      }
+      document.getElementById("wish-add").addEventListener("click", addCustomWish);
+      document.getElementById("wish-input").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") addCustomWish();
+      });
+      wishBody.addEventListener("click", function (e) {
+        var idea = e.target.closest("[data-idea]");
+        if (idea) { customWishes.splice(Number(idea.getAttribute("data-idea")), 1); renderTools(); return; }
+        var un = e.target.closest("[data-unwish]");
+        if (un) { toggleWishlist(Number(un.getAttribute("data-unwish"))); return; }
+        var m = e.target.closest("[data-menu]");
+        if (m) { toggleMenu(Number(m.getAttribute("data-menu"))); return; }
+        var o = e.target.closest("[data-open-wish]");
+        if (o) openRecipe(Number(o.getAttribute("data-open-wish")));
+      });
+      document.getElementById("wish-email").addEventListener("click", function () {
+        var href = "mailto:stevietud@sky.com?subject=" + encodeURIComponent("The Grand Family Table — My Wishlist") +
+          "&body=" + encodeURIComponent(wishlistText());
+        var a = document.createElement("a");
+        a.href = href;
+        document.body.appendChild(a); a.click(); a.remove();
+        document.getElementById("wish-email-note").textContent = "Your email app should open with the wishlist ready to send to stevietud@sky.com.";
+      });
+      document.getElementById("wish-copy").addEventListener("click", function () {
+        var btn = this;
+        copyText("To: stevietud@sky.com\nSubject: The Grand Family Table — My Wishlist\n\n" + wishlistText(), function () {
+          btn.textContent = "COPIED!";
+          window.setTimeout(renderTools, 10);
+          window.setTimeout(function () { btn.textContent = "COPY FOR EMAIL"; }, 2000);
+        });
+      });
+      menuBody.addEventListener("click", function (e) {
+        var m = e.target.closest("[data-menu]");
+        if (m) { toggleMenu(Number(m.getAttribute("data-menu"))); return; }
+        var o = e.target.closest("[data-open]");
+        if (o && !e.target.closest("[data-menu]")) { openRecipe(Number(o.getAttribute("data-open"))); return; }
+        var act = e.target.closest("[data-act]");
+        if (!act) return;
+        var kind = act.getAttribute("data-act");
+        if (kind === "picker") { pickerOpen = !pickerOpen; renderTools(); }
+        else if (kind === "clear") { menuSet = {}; checkedShopping = {}; renderMenu(); renderTools(); syncDetailActions(); }
+        else if (kind === "pdf") { generateMenuPdf(); }
+        else if (kind === "copy") {
+          var grouped = groupedSelected();
+          var shop = shoppingLines();
+          var title = (document.getElementById("menu-title").value || "Family Dinner").trim() || "Family Dinner";
+          var guests = document.getElementById("menu-guests").value.trim();
+          var occasion = document.getElementById("menu-occasion").value.trim();
+          var parts = [title + (occasion ? " — " + occasion : "")];
+          if (guests) parts.push("Serves " + guests);
+          parts.push("");
+          grouped.forEach(function (pair) {
+            parts.push(pair[0] + ":");
+            pair[1].forEach(function (r) { parts.push("• " + r.name); });
+            parts.push("");
+          });
+          if (shop.length) {
+            parts.push("Shopping list:");
+            shop.forEach(function (l) { parts.push("• " + l); });
+          }
+          copyText(parts.join("\n"), function () {
+            act.textContent = "COPIED!";
+            window.setTimeout(function () { act.textContent = "COPY MENU"; }, 2000);
+          });
+        }
+      });
+      menuBody.addEventListener("input", function (e) {
+        if (e.target.id === "picker-search") { pickerQuery = e.target.value; renderPickerList(); }
+      });
+      menuBody.addEventListener("change", function (e) {
+        if (e.target.id === "pdf-include") { includeShopping = e.target.checked; return; }
+        var cb = e.target.closest("[data-shop]");
+        if (!cb) return;
+        var i = Number(cb.getAttribute("data-shop"));
+        if (cb.checked) checkedShopping[i] = true; else delete checkedShopping[i];
+        var label = cb.closest("label");
+        if (label) label.classList.toggle("done", cb.checked);
+      });
+      document.getElementById("detail-wish").addEventListener("click", function () {
+        if (current) toggleWishlist(current.id);
+      });
+      document.getElementById("detail-menu").addEventListener("click", function () {
+        if (current) toggleMenu(current.id);
+      });
+      document.getElementById("bundle-download").addEventListener("click", function () {
+        var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+        var blob = new Blob([html], { type: "text/html" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "index.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        document.getElementById("bundle-note").textContent = "Saved — check your downloads for index.html, ready to host anywhere.";
+      });
+
       renderMenu();
+      renderTools();
     </script>
   </body>
 </html>
