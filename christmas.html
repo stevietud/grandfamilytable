@@ -26,25 +26,20 @@
         --red: #7d1f24;
       }
       * { box-sizing: border-box; }
-      html, body { height: 100%; }
+      /* Natural document scrolling: the cover and all three days are one
+         long page. Do not lock the body or trap the menu in a fixed-height
+         inner scroller — that is what stopped the page scrolling. */
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        overflow: hidden;
         background: var(--night);
         color: var(--ink);
         font-family: "Cormorant Garamond", Georgia, serif;
       }
-      /* The menu lives in its own scroll container so it always scrolls,
-         even where the surrounding view locks document scrolling. */
       .scroller {
-        height: 100vh;
-        height: 100dvh;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        touch-action: pan-y;
-        scroll-behavior: smooth;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: clip;
         background:
           radial-gradient(1100px 520px at 50% -120px, #2a2113 0%, transparent 60%),
           linear-gradient(180deg, var(--night-2), var(--night) 340px);
@@ -61,18 +56,30 @@
         align-items: center;
         justify-content: center;
         gap: 6px 10px;
-        padding: 12px 16px;
+        padding: 0 16px 12px;
         background: rgba(12, 10, 8, 0.97);
         border-bottom: 1px solid rgba(212, 175, 95, 0.35);
       }
-      .toolbar .brand {
-        font-family: "Jost", sans-serif;
-        font-size: 0.72rem;
-        letter-spacing: 0.32em;
-        text-transform: uppercase;
-        color: var(--gold-pale);
-        margin-right: 8px;
-        white-space: nowrap;
+      /* Wide banner across the top — a real link to the top of this
+         Christmas page (the cover), then the day links below it. */
+      .toolbar a.banner {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        color: var(--night);
+        background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+        border: 1px solid var(--gold-bright);
+        border-radius: 0;
+        padding: 13px 16px;
+        min-height: 48px;
+        margin: 0 -16px 4px;
+      }
+      .toolbar a.banner:hover, .toolbar a.banner:focus-visible {
+        background: linear-gradient(90deg, var(--gold-bright), var(--gold-pale), var(--gold-bright));
+        color: var(--night);
       }
       .toolbar a {
         font-family: "Jost", sans-serif;
@@ -118,7 +125,7 @@
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.4);
         padding: 58px 64px 52px;
         text-align: center;
-        scroll-margin-top: 104px;
+        scroll-margin-top: 168px;
       }
       .sheet::before {
         content: "";
@@ -183,7 +190,8 @@
         gap: 10px 34px;
         margin-top: 34px;
       }
-      .cover-days div { min-width: 9.5rem; }
+      .cover-days a { min-width: 9.5rem; color: inherit; text-decoration: none; }
+      .cover-days a:hover .t, .cover-days a:focus-visible .t { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
       .cover-days .d {
         font-family: "Jost", sans-serif;
         font-size: 0.72rem;
@@ -339,7 +347,7 @@
 
       @media (max-width: 640px) {
         main { padding: 22px 10px 48px; gap: 28px; }
-        .sheet { padding: 40px 26px 38px; scroll-margin-top: 184px; }
+        .sheet { padding: 40px 26px 38px; scroll-margin-top: 248px; }
         .sheet::before { inset: 7px; }
         .sheet::after { inset: 11px; }
         .dish { font-size: 1.42rem; }
@@ -347,10 +355,10 @@
         .sides { grid-template-columns: 1fr; gap: 4px; font-size: 1.18rem; }
         .drinks { font-size: 1.18rem; }
         .film { font-size: 1.6rem; }
-        .toolbar .brand { width: 100%; text-align: center; margin: 0; }
+        .toolbar a.banner { font-size: 0.8rem; letter-spacing: 0.16em; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .scroller { scroll-behavior: auto; }
+        html { scroll-behavior: auto; }
       }
 
       /* ---------- print: cover + one day per page ---------- */
@@ -416,16 +424,16 @@
   <body>
     <div class="scroller">
     <nav class="toolbar" aria-label="Menu days">
-      <span class="brand">The Grand Table</span>
+      <a class="banner" href="christmas.html" data-scroll-target="cover">&#127876; The Grand Table Christmas Celebration &mdash; view the menu &#127876;</a>
       <a href="#christmas-eve">Christmas Eve</a>
       <a href="#christmas-day">Christmas Day</a>
       <a href="#boxing-day">Boxing Day</a>
-      <span class="print-hint">Scroll down for each day. To print: use your browser&rsquo;s Print — the cover and each day come out on their own page.</span>
+      <span class="print-hint">Scroll down through the three days, or tap a day above. To print: use your browser&rsquo;s Print — the cover and each day come out on their own page.</span>
     </nav>
 
     <main>
       <!-- ================= COVER ================= -->
-      <section class="sheet cover" aria-label="Cover">
+      <section class="sheet cover" id="cover" aria-label="Cover">
         <svg class="sprig" width="150" height="54" viewBox="0 0 150 54" fill="none" aria-hidden="true">
           <path d="M6 40 C 40 18, 110 18, 144 40" stroke="#b08a3c" stroke-width="1.4"/>
           <g stroke="#5c6b3c" stroke-width="1.6" stroke-linecap="round">
@@ -447,21 +455,21 @@
           the people who matter most. Pull up a chair.
         </p>
         <div class="cover-days">
-          <div>
+          <a href="#christmas-eve">
             <p class="d">Tuesday 22nd</p>
             <p class="t">Christmas Eve</p>
             <p class="s">Dinner &amp; cinema night</p>
-          </div>
-          <div>
+          </a>
+          <a href="#christmas-day">
             <p class="d">Wednesday 23rd</p>
             <p class="t">Christmas Day</p>
             <p class="s">Breakfast to supper</p>
-          </div>
-          <div>
+          </a>
+          <a href="#boxing-day">
             <p class="d">Thursday 24th</p>
             <p class="t">Boxing Day</p>
             <p class="s">The Full English</p>
-          </div>
+          </a>
         </div>
         <p class="sheet-foot">Merry Christmas</p>
       </section>
@@ -613,5 +621,22 @@
 
     <footer>The Grand Table Christmas Celebration &middot; 22nd&ndash;24th December</footer>
     </div>
+    <script>
+      (function () {
+        var bar = document.querySelector(".toolbar");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        document.querySelectorAll('a[href^="#"], a[data-scroll-target]').forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var id = link.getAttribute("data-scroll-target") || link.getAttribute("href").slice(1);
+            var target = document.getElementById(id);
+            if (!target) return;
+            event.preventDefault();
+            var offset = (bar ? bar.getBoundingClientRect().height : 0) + 14;
+            var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(top, 0), behavior: reduce.matches ? "auto" : "smooth" });
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
